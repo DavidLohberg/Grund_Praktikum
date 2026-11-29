@@ -1,31 +1,219 @@
+In dem Versuch ist die Wärmekapazität der verwendeten Kupferschlange und des Eimers bereits angegeben.
+\begin{equation}
+    m_kc_k = 75\frac{J}{K}
+\end{equation}
+
+\subsection {Temperatur, Druckverlauf und Güteziffer}
+Um die Güteziffer sowie später den Massendurchsatz und die mechanische Kompressorleistung zu bestimmen wurden die Temperaturen der Reservoire, der Druck vor bzw. nach dem Kompressor und die angewandte Leistung in Abhängigkeit der Zeit gemessen. Die Messwerte sind in Tabelle 1 dargestellt.
 \begin{table}[H]
     \centering
     \caption{Temperatur und Druckverlauf der Wärmepumpe}
     \begin{tblr}{c c c c c c}
     \toprule
-    Zeit in min & $T_1$ in °C & $T_2$ in °C & $p_a$ in bar & $p_b$ in bar & Leistung in W \\
+    Zeit in min & $T_1$ in $^\circ\mathrm{C}$ & $T_2$ in $^\circ\mathrm{C}$ & $p_a$ in bar & $p_b$ in bar & Leistung in W \\
     \midrule
-    0 & 21.0 & 21.0 & 4.00 & 4.10 & 0 \\
-    1 & 21.8 & 21.0 & 1.50 & 6.00 & 175 \\
-    2 & 22.6 & 21.0 & 1.80 & 6.20 & 180 \\
-    3 & 23.7 & 20.3 & 1.90 & 6.50 & 180 \\
-    4 & 25.1 & 19.0 & 2.00 & 7.00 & 195 \\
-    5 & 26.7 & 17.5 & 2.20 & 7.40 & 200 \\
-    6 & 28.3 & 15.9 & 2.20 & 7.80 & 205 \\
-    7 & 30.0 & 14.2 & 2.20 & 8.10 & 210 \\
-    8 & 31.7 & 12.6 & 2.20 & 8.40 & 215 \\
-    9 & 33.2 & 11.0 & 2.20 & 8.80 & 215 \\
-    10 & 34.7 & 9.5 & 2.20 & 9.10 & 220 \\
-    11 & 36.2 & 8.2 & 2.20 & 9.50 & 220 \\
-    12 & 37.7 & 6.8 & 2.20 & 9.80 & 220 \\
-    13 & 39.1 & 5.6 & 2.20 & 10.10 & 220 \\
-    14 & 40.5 & 4.6 & 2.20 & 10.50 & 225 \\
-    15 & 42.0 & 3.7 & 2.20 & 10.60 & 225 \\
-    16 & 43.2 & 3.0 & 2.20 & 11.00 & 220 \\
-    17 & 44.4 & 2.4 & 2.25 & 11.20 & 220 \\
-    18 & 45.6 & 1.9 & 2.20 & 11.50 & 220 \\
-    19 & 46.7 & 1.4 & 2.20 & 11.80 & 215 \\
-    20 & 47.7 & 1.0 & 2.20 & 12.00 & 210 \\
+    0 & 21.0 & 21.0 & 5.00 & 5.10 & 0 \\
+    1 & 21.8 & 21.0 & 2.50 & 7.00 & 175 \\
+    2 & 22.6 & 21.0 & 2.80 & 7.20 & 180 \\
+    3 & 23.7 & 20.3 & 2.90 & 7.50 & 180 \\
+    4 & 25.1 & 19.0 & 3.00 & 8.00 & 195 \\
+    5 & 26.7 & 17.5 & 3.20 & 8.40 & 200 \\
+    6 & 28.3 & 15.9 & 3.20 & 8.80 & 205 \\
+    7 & 30.0 & 14.2 & 3.20 & 9.10 & 210 \\
+    8 & 31.7 & 12.6 & 3.20 & 9.40 & 215 \\
+    9 & 33.2 & 11.0 & 3.20 & 9.80 & 215 \\
+    10 & 34.7 & 9.5 & 3.20 & 10.10 & 220 \\
+    11 & 36.2 & 8.2 & 3.20 & 10.50 & 220 \\
+    12 & 37.7 & 6.8 & 3.20 & 10.80 & 220 \\
+    13 & 39.1 & 5.6 & 3.20 & 11.10 & 220 \\
+    14 & 40.5 & 4.6 & 3.20 & 11.50 & 225 \\
+    15 & 42.0 & 3.7 & 3.20 & 11.60 & 225 \\
+    16 & 43.2 & 3.0 & 3.20 & 12.00 & 220 \\
+    17 & 44.4 & 2.4 & 3.25 & 12.20 & 220 \\
+    18 & 45.6 & 1.9 & 3.20 & 12.50 & 220 \\
+    19 & 46.7 & 1.4 & 3.20 & 12.80 & 215 \\
+    20 & 47.7 & 1.0 & 3.20 & 13.00 & 210 \\
     \bottomrule
     \end{tblr}
 \end{table}
+\noindent
+Um die jeweiligen Drücke zu erhalten wird jeweils 1 Bar auf die vom Manometer abgelesenen Werte addiert. Aus den Messwerten der Temperaturen wurden zwei Fits durchgeführt um zeitabhängige Funktionen der Temperaturen $T_W$ und $T_K$ zu erhalten.
+Für $T_W$ wird die Form $T(t) = \frac{A\,t^\alpha}{1+B\,t^\alpha}+C$ gewählt. 
+\noindent
+Aus diesem Fit ergeben sich für die Parameter, jeweils mit Fehler:
+\newline
+\newline
+A = 0.53 (+/- 0.03)$°Cmin^{-\alpha}$, B = 0.0100 (+/- 0.0003)$min^{-\alpha}$, $\alpha$ = 1.53 (+/- 0.03), C = 21.08 (+/- 0.07)°C
+\newline
+\noindent
+Für $T_K$ wird die Form $T(t) = \frac{A}{1+B\,t^\alpha}$ gewählt.
+Aus dem Fit ergeben sich für die Parameter, jeweils mit Fehler:
+\newline
+\newline
+\noindent
+A = 20.84 (+/- 0.21)°C, B = 0.0012 (+/- 0.0003)$min^{-\alpha}$, $\alpha$ = 3.05 (+/- 0.10)
+\newline
+\noindent
+Aus den dadurch entstehenden Funktionen $T_W(t) = \frac{A\,t^\alpha}{1+B\,t^\alpha}+C$ und $T_K(t) = \frac{A}{1+B\,t^\alpha}$ werden die Ableitungen gebildet, da diese äquivalent zum Differentialquotienten sind. 
+\begin{equation}
+T_K'(t) = -\frac{AB\alpha t^{\alpha-1}}{(1+Bt^\alpha)^2}
+\end{equation}
+
+\begin{equation}
+T_W'(t) = \frac{A\alpha t^{\alpha-1}}{(1+Bt^\alpha)^2}
+\end{equation}
+\noindent
+Anschließend werden die vier Temperaturwerte 19°C, 14.2°C, 9.5°C und 3°C des kalten Reservoirs gewählt um an diesen die Kenngrößen der Wärmepumpe zu bestimmen. Von diesen wird die Zeit t bestimmt und anschließend diese Zeit in beide Ableitungen sowie der Funktion des warmen Reservoirs eingesetzt.\newline
+Hier ist beispielhaft eine Rechnung für 19°C aufgezeigt. \newline
+Es werden zunächst alle Werte eingesetzt:
+\begin{equation}
+    19°C = \frac{20.84°C}{1+0.0012min^{-3.05}\,t^{3.05}}
+\end{equation}
+\noindent
+Durch umstellen der Gleichung nach t ergibt sich:
+\begin{equation}
+    t= 4.2190min
+\end{equation}
+\noindent
+Dieser Zeitpunkt wird nun in die Ableitungen und in die Funktion für das warme Reservoir eingesetzt. Letztlich wird die reale und ideale Güteziffer berechnet.
+\begin{equation}
+T_W(t) = \frac{0.53°Cmin^{-1.53}\cdot4.2190min^{1.53}}{1+0.01min^{-1.53}\cdot4.2190min^{1.53}}+21.08°C = 25.4777°C
+\end{equation}
+\begin{equation}
+T_K'(t) = -\frac{20.84°C\cdot0.0012min^{-3.05}\cdot3.05\cdot4.2190min^{3.05-1}}{(1+0.0012min^{-3.05}\cdot4.2190min^{3.05})^2} = -1.2127\frac{^°C}{min}
+\end{equation}
+\begin{equation}
+T_W'(t) = \frac{0.53°Cmin^{-1.53}\cdot1.53\cdot3.0281min^{1.53-1}}{(1+0.0012min^{-1.53}\cdot3.0281min^{1.53})^2} = 1.4625\frac{^°C}{min}
+\end{equation}
+\noindent
+Die ideale Güteziffer wird über diese Formel bestimmt:
+\begin{equation}
+    \nu_{id} = \frac{T_1}{T_1 - T_2}
+\end{equation}
+\noindent
+Mit den berechneten Werten eingesetzt ergibt sich:
+\begin{equation}
+    \nu_{id} = \frac{23.1455°C}{23.1455°C - 19°C} = 3.9331
+\end{equation}
+\noindent
+Die reale Güteziffer wird über die aufgenommene Wärmeenergie bestimmt:
+\begin{equation}
+    \frac{\Delta Q_1}{\Delta t} = (m_1 c_w + m_k c_k) \frac{\Delta T_1}{\Delta t}
+\end{equation}
+\noindent
+Diese wird in folgende Formel eingesetzt:
+\begin{equation}
+    \nu_{real} = \frac{\Delta Q_1}{N \Delta t}
+\end{equation}
+\noindent
+Mit den jeweiligen Werten eingesetzt:
+\begin{equation}
+    \frac{\Delta Q_1}{\Delta t} = (3.35kg\cdot4.182\frac{kJ}{kgK} + 75\frac{J}{K}) \cdot \frac{^°C}{min} = 17.0810\frac{kj}{min}
+\end{equation}
+\begin{equation}
+\nu_{real} = \frac{17.0810\frac{kj}{min}}{195W} = 1.4599
+\end{equation}
+\noindent
+Bei diesen Rechnungen wurden J in kJ und min in s umgerechnet und die Wattmenge der jeweiligen Minute aus der Messtabelle entnommen.
+\newline
+Die errechneten Zeiten, Temperatur, Differentialquotienten und Güteziffern für die jeweiligen Temperaturen $T_K$ sind in der folgenden Tabelle dargestellt.
+\begin{table}
+    \centering
+    \caption{Temperaturen, Zeiten, Differentialquotienten und Güteziffern zu den gewählten Temperaturen des kalten Reservoirs}
+    \begin{tblr}{c c c c c c c}
+        \toprule
+        $T_K$ in $^\circ\mathrm{C}$ & $T_W$ in $^\circ\mathrm{C}$ &$t$ in min & $T_K'$ in $\frac{^\circ\mathrm{C}}{\mathrm{min}}$ & $T_W'$ in $\frac{^\circ\mathrm{C}}{\mathrm{min}}$ & ideale Güte & reale Güte\\
+        \midrule
+        19 & 23.1455 & 4.2190 & -1.2127 & 1.4625 & 3.9331 & 1.4599 \\
+        14.2 & 29.8891 & 7.0698 & -1.9519 & 1.5895 & 1.5895 & 2.3497\\
+        9.5 & 33.8975 & 9.6129 & -1.6402 & 1.5467 & 1.5467 & 1.9744\\
+        3  & 43.1554 & 16.2744 & -0.4813 & 1.2109 & 1.2109 & 0.5794\\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+
+\subsection{Massendurchsatz}
+Für die Bestimmung des Massendurchsatzes wird eine Dampfdruckkurve mithilfe eines Fits erstellt.
+Durch Integration der Clausius-Clapeyronschen Gleichung erhält man die Gleichung:
+\begin{equation}
+    ln(p) = -\frac{L}{RT} + const
+\end{equation}    
+\noindent
+Diese Gleichung wird linearisiert durch $x = \frac{1}{T}$, $y = ln(p)$ und $a = \frac{L}{R}$
+\begin{equation}
+    y = ax + b
+\end{equation}
+\noindent
+Es wird ein Fit dieser Form gewählt und durchgeführt für die Wertepaare(p,T) der Manometer. Er liefert die Werte $a =$ und $b =$.
+\newline
+\noindent
+Durch den Zusammenhang $a = \frac{L}{R}$ und $L_m = \frac{L}{M}$ ergibt sich:
+\begin{equation}
+L_m = \frac{aR}{M} = =
+\end{equation}
+\noindent
+Für den tatsächlichen Massendurchsatz wird die Formel für die aufgenommene Wärmeenergie benötigt und beispielhaft an die vorherigen Werte für 19°C berechnet.
+\begin{equation}
+\frac{\Delta Q_2}{\Delta t} = (m_2 c_w + m_k c_k) \frac{\Delta T_2}{\Delta t} = (3.35kg\cdot4.182\frac{kJ}{kgK} + 75\frac{J}{K}) \cdot (-1.2127=\frac{^\circ\mathrm{C}}{\mathrm{min}}) = -17.0805\frac{kj}{min}
+\end{equation}
+\noindent
+Diese wird in die Formel für Massendurchsatz eingesetzt und liefert:
+\begin{equation}
+    \frac{\Delta m}{\Delta t} = \frac{\Delta Q_2}{L_m \Delta t} = 
+\end{equation}
+\noindent
+Die errechneten Massendurchsätze sind in der folgenden Tabelle dargestellt.
+\begin{table}[H]
+    \centering
+    \caption{Massendurchsätze bei den gewählten Temperaturen}
+    \begin{tblr}{c c}
+        \toprule
+        $T_K$ in $^\circ\mathrm{C}$ & $\frac{\Delta m}{\Delta t}$ in $\frac{kg}{min}$ \\
+        \midrule
+        19 & a \\
+        14.2 & a \\
+        9.5 & a \\
+        3 & a \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+\subsection{Mechanische Kompressorleistung}
+
+Es wird für die vorher gewählten Temperaturen die mechanische Kompressorleistung berechnet. Wobei hier wieder beispielhaft die Rechnungen bei 19°C bzw. 292.15 kelvin aufgeführt sind. Dafür wird die allgemeine Gasgleichung für $\rho_0$ und $\rho$ genommen und umgestellt.
+\begin{equation}
+    \rho = \rho_0\cdot\frac{p_aT_0}{p_0T} = 5.51\frac{g}{l}\frac{3Bar\cdot273.15K}{1Bar\cdot292.15K}= 15.45\frac{g}{l}
+\end{equation}
+\noindent
+Eingesetzt in die Formel für die mechanische Kompressorleistung:
+\begin{equation}
+N_{mech} = \frac{1}{\kappa - 1} \left( p_b \sqrt[\kappa]{\frac{p_a}{p_b}} - p_a \right) \frac{1}{\rho} \frac{\Delta m}{\Delta t} = \frac{1}{1.14 - 1} \left( 8Bar\sqrt[1.14]{\frac{3Bar}{8Bar}} - 3Bar \right) \frac{1}{15.45\frac{g}{l}} \frac{\Delta m}{\Delta t} =
+\end{equation}
+\noindent
+Die berechneten mechanischen Kompressorleistungen sind in der folgenden Tabelle aufgeführt.
+\begin{table}[H]
+    \centering
+    \caption{Mechanische Kompressorleistung bei den gewählten Temperaturen}
+    \begin{tblr}{c c}
+        \toprule
+        $T_K$ in $^\circ\mathrm{C}$ & $N_{mech}$ in W \\
+        \midrule
+        19 & a \\
+        14.2 & a \\
+        9.5 & a \\
+        3 & a \\
+        \bottomrule
+    \end{tblr}
+\end{table}
+
+\subsection{Diskussion} 
+Für die deutlich schlechtere reale Güteziffer im Vergleich zur idealen Güteziffer gibt es mehrere Begründungen. Zum einen werden für die ideale Wärmepumpe viele Annahmen getätigt, die für die reale Wärmepumpe nicht gelten. 
+\newline
+\noindent
+Eine der wichtigsten Annahmen der idealen Wärmepumpe ist die Reversibilität der Wärmeübertragung. Diese Forderung ist schlicht nicht von einer realen Wärmepumpe erreichbar, das heißt es ist nicht möglich die aufgenommene Wärme und mechanische Energie wieder vollständig zurückzugewinnen. Weiterhin kann keine vollständige Wärmeisolation erreicht werden. Es wird immer, wenn auch nur geringe Mengen, Wärme an die Umgebung abgegeben. Außerdem ist die Kompression des Gases nicht vollständig reversibel, die Forderung einer adiabatischen Kompression ist nicht zu erfüllen, wodurch weitere mechanische Arbeite benötigt werden kann. 
+\newline
+\noindent
+Auch die Präsenz des Drosselventils führt zu Verlusten, da dieses um die Wärmepumpe zu schützen die Zufuhr des Transportmediums senken kann. Zusätzlich wird auch durch die konstante Reibung der Rührmotoren ein Teil der mechanischen Energie in Wärme umgewandelt. Letztlich ist die Qualität der Wärmepumpe ein Faktor der zu betrachten ist.
+
+
