@@ -43,7 +43,14 @@ Für $T_W$ wird die Form $T(t) = \frac{A\,t^\alpha}{1+B\,t^\alpha}+C$ gewählt.
 Aus diesem Fit ergeben sich für die Parameter, jeweils mit Fehler:
 \newline
 \newline
-A = 0.53 (+/- 0.03)$°Cmin^{-\alpha}$, B = 0.0100 (+/- 0.0003)$min^{-\alpha}$, $\alpha$ = 1.53 (+/- 0.03), C = 21.08 (+/- 0.07)°C
+A = 0.53 (+/- 0.03)$°Cmin^{-\alpha}$
+\newline
+B = 0.0100 (+/- 0.0003)$min^{-\alpha}$ 
+\newline
+$\alpha$ = 1.53 (+/- 0.03)
+\newline
+C = 21.08 (+/- 0.07)°C
+\newline
 \newline
 \noindent
 Für $T_K$ wird die Form $T(t) = \frac{A}{1+B\,t^\alpha}$ gewählt.
@@ -51,7 +58,12 @@ Aus dem Fit ergeben sich für die Parameter, jeweils mit Fehler:
 \newline
 \newline
 \noindent
-A = 20.84 (+/- 0.21)°C, B = 0.0012 (+/- 0.0003)$min^{-\alpha}$, $\alpha$ = 3.05 (+/- 0.10)
+A = 20.84 (+/- 0.21)°C 
+\newline
+B = 0.0012 (+/- 0.0003)$min^{-\alpha}$ 
+\newline
+$\alpha$ = 3.05 (+/- 0.10)
+\newline
 \newline
 \noindent
 Aus den dadurch entstehenden Funktionen $T_W(t) = \frac{A\,t^\alpha}{1+B\,t^\alpha}+C$ und $T_K(t) = \frac{A}{1+B\,t^\alpha}$ werden die Ableitungen gebildet, da diese äquivalent zum Differentialquotienten sind. 
@@ -91,9 +103,9 @@ Die ideale Güteziffer wird über diese Formel bestimmt:
     \nu_{id} = \frac{T_1}{T_1 - T_2}
 \end{equation}
 \noindent
-Mit den berechneten Werten eingesetzt ergibt sich:
+Mit den berechneten Werten von Celsius in Kelvin umgewandelt eingesetzt ergibt sich:
 \begin{equation}
-    \nu_{id} = \frac{23.1455°C}{23.1455°C - 19°C} = 3.9331
+    \nu_{id} = \frac{296.2955K}{296.2955K - 292.15K} = 71.4740
 \end{equation}
 \noindent
 Die reale Güteziffer wird über die aufgenommene Wärmeenergie bestimmt:
@@ -124,10 +136,10 @@ Die errechneten Zeiten, Temperatur, Differentialquotienten und Güteziffern für
         \toprule
         $T_K$ in $^\circ\mathrm{C}$ & $T_W$ in $^\circ\mathrm{C}$ &$t$ in min & $T_K'$ in $\frac{^\circ\mathrm{C}}{\mathrm{min}}$ & $T_W'$ in $\frac{^\circ\mathrm{C}}{\mathrm{min}}$ & ideale Güte & reale Güte\\
         \midrule
-        19 & 23.1455 & 4.2190 & -1.2127 & 1.4625 & 3.9331 & 1.4599 \\
-        14.2 & 29.8891 & 7.0698 & -1.9519 & 1.5895 & 1.5895 & 2.3497\\
-        9.5 & 33.8975 & 9.6129 & -1.6402 & 1.5467 & 1.5467 & 1.9744\\
-        3  & 43.1554 & 16.2744 & -0.4813 & 1.2109 & 1.2109 & 0.5794\\
+        19 & 23.1455 & 4.2190 & -1.2127 & 1.4625 & 71.4740 & 1.4599 \\
+        14.2 & 29.8891 & 7.0698 & -1.9519 & 1.5895 & 19.3153 & 2.3497\\
+        9.5 & 33.8975 & 9.6129 & -1.6402 & 1.5467 & 12.5852 & 1.9744\\
+        3  & 43.1554 & 16.2744 & -0.4813 & 1.2109 & 7.8770 & 0.5794\\
         \bottomrule
     \end{tblr}
 \end{table}
@@ -186,11 +198,15 @@ Es wird für die vorher gewählten Temperaturen die mechanische Kompressorleistu
     \rho = \rho_0\cdot\frac{p_aT_0}{p_0T} = 5.51\frac{g}{l}\frac{3Bar\cdot273.15K}{1Bar\cdot292.15K}= 15.45\frac{g}{l}
 \end{equation}
 \noindent
-Eingesetzt in die Formel für die mechanische Kompressorleistung:
+Mit der Formel für die mechanische Kompressorleistung:
 \begin{equation}
-N_{mech} = \frac{1}{\kappa - 1} \left( p_b \sqrt[\kappa]{\frac{p_a}{p_b}} - p_a \right) \frac{1}{\rho} \frac{\Delta m}{\Delta t} = \frac{1}{1.14 - 1} \left( 8Bar\sqrt[1.14]{\frac{3Bar}{8Bar}} - 3Bar \right) \frac{1}{15.45\frac{g}{l}} \frac{\Delta m}{\Delta t} =
+N_{mech} = \frac{1}{\kappa - 1} \left( p_b \sqrt[\kappa]{\frac{p_a}{p_b}} - p_a \right) \frac{1}{\rho} \frac{\Delta m}{\Delta t} 
 \end{equation}
 \noindent
+Es ergibt sich für mit eingesetzten Werten:
+\begin{equation}
+    N_{mech} = \frac{1}{1.14 - 1} \left( 8Bar\sqrt[1.14]{\frac{3Bar}{8Bar}} - 3Bar \right) \frac{1}{15.45\frac{g}{l}} \frac{\Delta m}{\Delta t} =
+\end{equation}
 Die berechneten mechanischen Kompressorleistungen sind in der folgenden Tabelle aufgeführt.
 \begin{table}[H]
     \centering
@@ -215,5 +231,8 @@ Eine der wichtigsten Annahmen der idealen Wärmepumpe ist die Reversibilität de
 \newline
 \noindent
 Auch die Präsenz des Drosselventils führt zu Verlusten, da dieses um die Wärmepumpe zu schützen die Zufuhr des Transportmediums senken kann. Zusätzlich wird auch durch die konstante Reibung der Rührmotoren ein Teil der mechanischen Energie in Wärme umgewandelt. Letztlich ist die Qualität der Wärmepumpe ein Faktor der zu betrachten ist.
-
+\newline
+\newline
+\noindent
+Aus all diesen Gründen ist die reale Güteziffer, vor allem zu Beginn des Experiments weitaus schlechter als die ideale Wärmepumpe es wäre.
 
