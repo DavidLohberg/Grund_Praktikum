@@ -1,0 +1,71 @@
+Eine Wärempumpe ist eine Vorrichtung, um Wärmeenergie von einem Ort zum anderen zu transportieren.
+\subsection{Funktionsweise}
+Eine Wärmepumpe besteht aus einem geschlossenen Kreislauf, in welchem ein Kältemittel zirkuliert.
+Das Kältemittel wird in einem Verdampfer bei niedriger Temperatur und niedrigem Druck verdampft. Dabei nimmt es Wärmeenergie aus der Umgebung auf. 
+Anschließend wird das gasförmige Kältemittel in einem Kompressor verdichtet, wodurch die Temperatur und Druck des Kältemittels steigt. 
+Anschließend wird das heiße, gasförmige Kältemittel in einem Kondensator wieder verflüssigt. 
+Dabei gibt es die aufgenommene Wärmeenergie an die Umgebung ab.
+Das Kältemittel wird anschließend in einem Drosselvetil bzw. Expansionsventil entspannt, wodurch der Druck und die Temperatur des Kältemittels wieder sinkt.
+Häufig wrden noch weitere Komponenten wie ein Reiniger sowie zusätliche Steuervorrichtungen in den Kreislauf eingebaut um die fehlerfreie Funktion der Wärmepumpe zu gewährleisten.\cite{v206}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{v206/Wärmepumpe_Bild.png}
+    \caption{Schematische Darstellung einer Wärmepumpe\cite{v206, Waermepumpbe}}
+    \label{fig:waermepumpe}
+\end{figure}
+\subsection{Güteziffer}
+Die Güteziffer einer Wärmepumpe ist definiert als das Verhältnis der abgegebenen Wärmeenergie $Q_1$ zur aufgenommenen Arbeit $A$:
+\begin{equation}
+    \nu = \frac{Q_1}{A}
+\end{equation}
+Die Güteziffer einer idealen Wärmepumpe kann über die Temperaturen der Wärmequellen berechnet werden, indem man 
+die Formel(gegeben durch den 2. Hauptsatz der Thermodynamik) für die Wärmeübertragung zwischen zwei Wärmereservoirs verwendet:
+\begin{equation}
+    \frac{Q_1}{T_1} = \frac{Q_2}{T_2}
+\end{equation}
+Daraus ergibt sich die Formel für die Güteziffer einer idealen Wärmepumpe:
+\begin{equation}
+    \nu_{id} = \frac{T_1}{T_1 - T_2}
+\end{equation}
+Dabei ist $T_1$ die Temperatur der Wärmequelle und $T_2$ die Temperatur des Wärmeemfängers.
+Für reale Wärmepumpe gilt:
+\begin{equation}
+    \nu_{real} < \frac{T_1}{T_1 - T_2}
+\end{equation}
+Um die reale Güteziffer zu berchnen, wird aus einer Messreihe Temperatur in abhängigkeit der Zeit aufgenommen.
+Aus der Differenz $\frac{\Delta T_1}{\Delta t}$ kann die aufgenommene Wärmeenergie $\frac{\Delta Q_1}{\Delta t}$ berechnet werden:
+\begin{equation}
+    \frac{\Delta Q_1}{\Delta t} = (m_1 c_w + m_k c_k) \frac{\Delta T_1}{\Delta t}
+\end{equation}
+Dabei ist $m_1$ die Masse des Wassers, $c_w$ die spezifische Wärmekapazität des Wassers, $m_k$ die Masse des Kupfers und $c_k$ die spezifische Wärmekapazität des Kupfers.
+Die Güteziffer kann nun über die aufgenommene Arbeit $N$ berechnet werden:
+\begin{equation}
+    \nu_{real} = \frac{\Delta Q_1}{N \Delta t}
+\end{equation}
+\subsection{Massendurchsatz}
+Der Massendurchsatz $\frac{\Delta m}{\Delta t}$ ist definiert als die Masse des Kältemittels, die pro Zeiteinheit durch den Kreislauf transportiert wird. 
+Die aufgenommene Wärmeenergie $\frac{\Delta Q_2}{\Delta t}$ kann durch die Temperaturänderung des Wassers im zweiten Wärmereservoir berechnet werden:
+\begin{equation}
+    \frac{\Delta Q_2}{\Delta t} = (m_2 c_w + m_k c_k) \frac{\Delta T_2}{\Delta t}
+\end{equation}
+Um den Massendurchsatz zu berechnen, wird die aufgenommene Wärmeenergie durch die Verdampfungswärme des Kältemittels geteilt:
+\begin{equation}
+    \frac{\Delta m}{\Delta t} = \frac{\Delta Q_2}{L \Delta t}
+\end{equation}
+\subsection{Mechanische Kompressorleistung}
+Die mechanische Kompressorleistung $N_{mech}$ ist die Arbeit, die der Kompressor pro Zeiteinheit verrichtet, um das Kältemittel zu verdichten.
+ Sie kann über die Druckänderung und das Volumen des Kältemittels berechnet werden:
+\begin{equation}
+    N_{mech} = \frac{1}{\kappa - 1} \left( p_b \sqrt[\kappa]{\frac{p_a}{p_b}} - p_a \right) \frac{1}{\rho} \frac{\Delta m}{\Delta t}
+\end{equation}
+Dabei ist $p_a$ der Druck des Kältemittels vor der Verdichtung, $p_b$ der Druck des Kältemittels nach der Verdichtung, $\kappa$ der Adiabatenexponent des Kältemittels und $\rho$ die Dichte des Kältemittels. 
+Die Dichte kann über die ideale Gasgleichung berechnet werden:
+\begin{equation}
+    \rho = \frac{p_a}{R_s T_1}
+\end{equation}
+\subsection{Temperaturverläufe}
+Die Temperaturbverläufe der werden durch folgende Gleichungen genähert beschrieben:
+\begin{gather}
+    T(t) = \frac{A}{1 + B t^\alpha} \\
+    T(t) = \frac{A t^\alpha}{1 + B t^\alpha} + C \qquad \text{mit } 1 \leq \alpha \leq 2
+\end{gather}
