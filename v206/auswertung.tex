@@ -37,67 +37,175 @@ Um die Güteziffer sowie später den Massendurchsatz und die mechanische Kompres
     \end{tblr}
 \end{table}
 \noindent
-Um die jeweiligen Drücke zu erhalten wird jeweils 1 Bar auf die vom Manometer abgelesenen Werte addiert. Aus den Messwerten der Temperaturen wurden zwei Fits durchgeführt um zeitabhängige Funktionen der Temperaturen $T_W$ und $T_K$ zu erhalten.
+Um die jeweiligen Drücke zu erhalten wird jeweils 1 Bar auf die vom Manometer abgelesenen Werte addiert. Aus den Messwerten der Temperaturen wurden zwei Fits durchgeführt um zeitabhängige Funktionen der Temperaturen $T_W$ und $T_K$ zu erhalten sowie eine Temperaturverlaufskurve erstellt.
+Die Temperaturverlaufskurve ist in dem folgenden Diagramm dargestellt.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{v206/Temperaturverlauf.pdf}
+    \caption{Temperaturverlauf im Verlaufe der Zeit \cite{matplotlib,numpy,scipy}}
+    \label{fig:temperaturverlauf}
+\end{figure}
 Für $T_W$ wird die Form $T(t) = \frac{A\,t^\alpha}{1+B\,t^\alpha}+C$ gewählt. 
 \noindent
-Aus diesem Fit ergeben sich für die Parameter, jeweils mit Fehler:
+Aus diesem Fit ergeben sich für die Parameter, jeweils mit Fehler(\ref{fig:fitfunktionen}):
 \newline
 \newline
-A = 0.53 (+/- 0.03)$°Cmin^{-\alpha}$
+$A_W$ = 0.53 ($\pm$ 0.03)$°Cmin^{-\alpha_W}$
 \newline
-B = 0.0100 (+/- 0.0003)$min^{-\alpha}$ 
+$B_W$ = 0.0100 ($\pm$ 0.0003)$min^{-\alpha_W}$ 
 \newline
-$\alpha$ = 1.53 (+/- 0.03)
+$\alpha_W$ = 1.53 ($\pm$ 0.03)
 \newline
-C = 21.08 (+/- 0.07)°C
+$C_W$ = 21.08 ($\pm$ 0.07)°C
 \newline
 \newline
 \noindent
 Für $T_K$ wird die Form $T(t) = \frac{A}{1+B\,t^\alpha}$ gewählt.
-Aus dem Fit ergeben sich für die Parameter, jeweils mit Fehler:
+Aus dem Fit ergeben sich für die Parameter, jeweils mit Fehler(\ref{fig:fitfunktionen}):
 \newline
 \newline
 \noindent
-A = 20.84 (+/- 0.21)°C 
+$A_K$ = 20.84 ($\pm$ 0.21)°C 
 \newline
-B = 0.0012 (+/- 0.0003)$min^{-\alpha}$ 
+$B_K$ = 0.0012 ($\pm$ 0.0003)$min^{-\alpha}$ 
 \newline
-$\alpha$ = 3.05 (+/- 0.10)
+$\alpha_K$ = 3.05 ($\pm$ 0.10)
 \newline
 \newline
 \noindent
-Aus den dadurch entstehenden Funktionen $T_W(t) = \frac{A\,t^\alpha}{1+B\,t^\alpha}+C$ und $T_K(t) = \frac{A}{1+B\,t^\alpha}$ werden die Ableitungen gebildet, da diese äquivalent zum Differentialquotienten sind. 
+Beide Fits sind in dem folgenden Diagramm dargestellt.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{v206/Fitfunktionen.pdf}
+    \caption{Fit der Temperaturenkurven in Zeitabhängigkeit\cite{matplotlib,numpy,scipy}}
+    \label{fig:fitfunktionen}
+\end{figure}
+Aus den dadurch entstehenden Funktionen $T_W(t) = \frac{A_W\,t^\alpha_W}{1+B_W\,t^\alpha_W}+C$ und $T_K(t) = \frac{A_K}{1+B_K\,t^\alpha_K}$ werden die Ableitungen gebildet, da diese äquivalent zum Differentialquotienten sind. 
 \begin{equation}
-T_K'(t) = -\frac{AB\alpha t^{\alpha-1}}{(1+Bt^\alpha)^2}
+    T_K'(t) = -\frac{A_KB_K\alpha_K t^{\alpha_K-1}}{(1+B_Kt^\alpha_K)^2}
 \end{equation}
 
 \begin{equation}
-T_W'(t) = \frac{A\alpha t^{\alpha-1}}{(1+Bt^\alpha)^2}
+    T_W'(t) = \frac{A_W\alpha_W t^{\alpha_W-1}}{(1+B_Wt^\alpha_W)^2}
 \end{equation}
 \noindent
 Anschließend werden die vier Temperaturwerte 19°C, 14.2°C, 9.5°C und 3°C des kalten Reservoirs gewählt um an diesen die Kenngrößen der Wärmepumpe zu bestimmen. Von diesen wird die Zeit t bestimmt und anschließend diese Zeit in beide Ableitungen sowie der Funktion des warmen Reservoirs eingesetzt.\newline
 Hier ist beispielhaft eine Rechnung für 19°C aufgezeigt. \newline
-Es werden zunächst alle Werte eingesetzt:
+Zunächst soll die Zeit t berechnet werden.
 \begin{equation}
-    19°C = \frac{20.84°C}{1+0.0012min^{-3.05}\,t^{3.05}}
+    T_K(t) = \frac{A_K}{1+B_K\,t^\alpha_K}
 \end{equation}
 \noindent
-Durch umstellen der Gleichung nach t ergibt sich:
+Durch umstellen der Gleichung nach t und einsetzen der Werte ergibt sich:
 \begin{equation}
-    t= 4.2190min
+    t = (\frac{\frac{A_K}{T_K}-1}{B_K})^{\frac{1}{\alpha_K}} = (\frac{\frac{20.84°C}{19°C}-1}{0.0012min^{-3.05}})^{\frac{1}{3.05}} = 4.2190min
 \end{equation}
 \noindent
-Dieser Zeitpunkt wird nun in die Ableitungen und in die Funktion für das warme Reservoir eingesetzt. Letztlich wird die reale und ideale Güteziffer berechnet.
+Um den Fehler der Zeit zu Berechnen wird die Gaußsche Fehlerfortpflanzung gewählt.
+Für t lautet diese:
 \begin{equation}
-T_W(t) = \frac{0.53°Cmin^{-1.53}\cdot4.2190min^{1.53}}{1+0.01min^{-1.53}\cdot4.2190min^{1.53}}+21.08°C = 25.4777°C
+    \sigma_t=\sqrt{(\frac{\partial t}{\partial A_K}\sigma_{A_K})^2 + (\frac{\partial t}{\partial B_K}\sigma_{B_K})^2 + (\frac{\partial t}{\partial \alpha_K}\sigma_{\alpha_K}^)2}
 \end{equation}
-\begin{equation}
-T_K'(t) = -\frac{20.84°C\cdot0.0012min^{-3.05}\cdot3.05\cdot4.2190min^{3.05-1}}{(1+0.0012min^{-3.05}\cdot4.2190min^{3.05})^2} = -1.2127\frac{^°C}{min}
+\begin{equation} 
+    \sigma_t=\sqrt{\left(\frac{t}{\alpha_K(A_K-T_K)}\right)^2 + \left(-\frac{t}{\alpha_KB_K}\right)^2 + \left(-\frac{t}{\alpha_K^2}\ln\left(\frac{A_K/T_K-1}{B_K}\right)\right)^2}
 \end{equation}
+
+Der Fehler von t ergibt nun mit eingesetzten Werten für 19°C:
 \begin{equation}
-T_W'(t) = \frac{0.53°Cmin^{-1.53}\cdot1.53\cdot3.0281min^{1.53-1}}{(1+0.0012min^{-1.53}\cdot3.0281min^{1.53})^2} = 1.4625\frac{^°C}{min}
+    \sigma_t=0.4292\,\mathrm{min}
+\end{equation}
+Und somit:
+\begin{equation}
+    t=(4.2190\pm0.4292)\,\mathrm{min}
 \end{equation}
 \noindent
+Dieser Zeitpunkt wird nun in die Ableitungen und in die Funktion für das warme Reservoir eingesetzt. 
+\begin{equation}
+    T_W(t) = \frac{0.53°Cmin^{-1.53}\cdot4.2190min^{1.53}}{1+0.01min^{-1.53}\cdot4.2190min^{1.53}}+21.08°C = 25.4777°C
+\end{equation}
+\begin{equation}
+    T_K'(t) = -\frac{20.84°C\cdot0.0012min^{-3.05}\cdot3.05\cdot4.2190min^{3.05-1}}{(1+0.0012min^{-3.05}\cdot4.2190min^{3.05})^2} = -1.2127\frac{^°C}{min}
+\end{equation}
+\begin{equation}
+    T_W'(t) = \frac{0.53°Cmin^{-1.53}\cdot1.53\cdot4.2190min^{1.53-1}}{(1+0.0012min^{-1.53}\cdot4.2190min^{1.53})^2} = 1.4625\frac{^°C}{min}
+\end{equation}
+\noindent
+
+Die Fehler dieser Werte werden über die Gaußsche Fehlerfortpflanzung bestimmt.
+\newline
+\newline
+Für $T_W(t)$ lautet sie:
+\begin{equation}
+    \sigma_{T_W}=\sqrt{\left(\frac{\partial T_W}{\partial A_W}\sigma_{A_W}\right)^2+\left(\frac{\partial T_W}{\partial B_W}\sigma_{B_W}\right)^2+\left(\frac{\partial T_W}{\partial \alpha_W}\sigma_{\alpha_W}\right)^2+\left(\frac{\partial T_W}{\partial C_W}\sigma_{C_W}\right)^2+\left(\frac{\partial T_W}{\partial t}\sigma_t\right)^2}
+\end{equation}
+
+\begin{equation}
+    \sigma_{T_W} = \sqrt{\begin{aligned}
+    &\left(\frac{t^{\alpha_W}}{1+B_Wt^{\alpha_W}}\sigma_{A_W}\right)^2 +\left(-\frac{A_Wt^{2\alpha_W}}{(1+B_Wt^{\alpha_W})^2}\sigma_{B_W}\right)^2\\
+    &+\left(\frac{A_Wt^{\alpha_W}\ln(t)}{(1+B_Wt^{\alpha_W})^2}\sigma_{\alpha_W}\right)^2 +\left(\sigma_{C_W}\right)^2 +\left(\frac{A_W\alpha_Wt^{\alpha_W-1}}{(1+B_Wt^{\alpha_W})^2}\sigma_t\right)^2
+\end{aligned}}
+\end{equation}
+Der Fehler beträgt mit eingesetzten Werten:
+\begin{equation}
+    \sigma_{T_W}= 0.7009^\circ\mathrm{C}
+\end{equation}
+\begin{equation}
+    T_W=(25.4777\pm0.7009)^\circ\mathrm{C}
+\end{equation}
+Für $T_K'$ lautet sie:
+\begin{equation}
+    \sigma_{T_K'}=\sqrt{\left(\frac{\partial T_K'}{\partial A_K}\sigma_{A_K}\right)^2+\left(\frac{\partial T_K'}{\partial B_K}\sigma_{B_K}\right)^2+\left(\frac{\partial T_K'}{\partial \alpha_K}\sigma_{\alpha_K}\right)^2+\left(\frac{\partial T_K'}{\partial t}\sigma_t\right)^2}
+\end{equation}
+
+\begin{equation}
+    \sigma_{T_K'}=\sqrt{\begin{aligned}
+    &\left(-\frac{B_K\alpha_Kt^{\alpha_K-1}}{(1+B_Kt^{\alpha_K})^2}\sigma_{A_K}\right)^2+\left(-\frac{A_K\alpha_Kt^{\alpha_K-1}(1-B_Kt^{\alpha_K})}{(1+B_Kt^{\alpha_K})^3}\sigma_{B_K}\right)^2\\
+    &+\left(-\frac{A_KB_Kt^{\alpha_K-1}\left[1+\alpha_K\ln(t)-\frac{2\alpha_KB_Kt^{\alpha_K}}{1+B_Kt^{\alpha_K}}\right]}{(1+B_Kt^{\alpha_K})^2}\sigma_{\alpha_K}\right)^2\\
+    &+\left(-\frac{A_KB_K\alpha_Kt^{\alpha_K-2}\left[(\alpha_K-1)-(\alpha_K+1)B_Kt^{\alpha_K}\right]}{(1+B_Kt^{\alpha_K})^3}\sigma_t\right)^2
+    \end{aligned}}
+\end{equation}
+Der Fehler mit eingesetzten Werten beträgt:
+\begin{equation}
+    \sigma_{T_K'}=0.3618\frac{°C}{min}
+\end{equation}
+\begin{equation}
+    T_K' = (-1.2127 \pm0.3618)\frac{°C}{min}
+\end{equation}
+Für $T_W'$ lautet sie:
+\begin{equation}
+    \sigma_{T_W'}=\sqrt{\left(\frac{\partial T_W'}{\partial A_W}\sigma_{A_W}\right)^2+\left(\frac{\partial T_W'}{\partial B_W}\sigma_{B_W}\right)^2+\left(\frac{\partial T_W'}{\partial \alpha_W}\sigma_{\alpha_W}\right)^2+\left(\frac{\partial T_W'}{\partial t}\sigma_t\right)^2}
+\end{equation}
+\begin{equation}
+\sigma_{T_W'}=
+    \sqrt{\begin{aligned}
+    &\left(\frac{\alpha_Wt^{\alpha_W-1}}{(1+B_Wt^{\alpha_W})^2}\sigma_{A_W}\right)^2 +\left(-\frac{2A_W\alpha_Wt^{2\alpha_W-1}}{(1+B_Wt^{\alpha_W})^3}\sigma_{B_W}\right)^2\\
+    &+\left(\frac{A_Wt^{\alpha_W-1}\left[1+\alpha_W\ln(t)-\frac{2\alpha_WB_Wt^{\alpha_W}}{1+B_Wt^{\alpha_W}}\right]}{(1+B_Wt^{\alpha_W})^2}\sigma_{\alpha_W}\right)^2\\
+    &+\left(\frac{A_W\alpha_Wt^{\alpha_W-2}\left[(\alpha_W-1)-(\alpha_W+1)B_Wt^{\alpha_W}\right]}{(1+B_Wt^{\alpha_W})^3}\sigma_t\right)^2
+    \end{aligned}}
+\end{equation}
+Der Fehler mit eingesetzten Werten beträgt:
+\begin{equation}
+    \sigma_{T_W'}=0.1233\frac{°C}{min}
+\end{equation}
+\begin{equation}
+    T_W' = (1.4625\pm0.1233)\frac{°C}{min}
+\end{equation}
+Die errechneten Temperaturen, Zeiten und Differentialquotienten sind in der folgenden Tabelle dargestellt.
+\begin{table}
+    \centering
+    \caption{Temperaturen, Zeiten und Differentialquotienten zu den gewählten Temperaturen des kalten Reservoirs}
+    \begin{tblr}{c c c c c}
+        \toprule
+        $T_K$ in $^\circ\mathrm{C}$ & $T_W$ in $^\circ\mathrm{C}$ &$t$ in min & $T_K'$ in $\frac{^\circ\mathrm{C}}{\mathrm{min}}$ & $T_W'$ in $\frac{^\circ\mathrm{C}}{\mathrm{min}}$ \\
+        \midrule
+        19 & 25.4777$\pm$0.7009 & 4.2190$\pm$0.4292 & -1.2127$\pm$0.3618 & 1.4625$\pm$0.1233 & 46.1009$\pm$4.8798 & 1.4599$\pm$ 0.1485 \\
+        14.2 & 29.8891$\pm$1.3500 & 7.0698$\pm$0.7394 & -1.9519$\pm$0.2705 & 1.5895$\pm$0.1307 & 19.3153$\pm$1.5760 & 1.7768$\pm$0.1461 \\
+        9.5 & 33.8975$\pm$1.9198 & 9.6129$\pm$1.0644 & -1.6402$\pm$0.2349 & 1.5467$\pm$0.1289 & 12.5852$\pm$0.9116 & 1.6503$\pm$0.1375\\
+        3  & 43.1554$\pm$2.9442 & 16.2744$\pm$1.9998 & -0.4813$\pm$0.2212 & 1.2109$\pm$0.1398 & 7.8770$\pm$0.5042 & 1.2921$\pm$0.1492\\
+        \bottomrule
+    \end{tblr}
+\end{table}
+\subsubsection{Güteziffern}
 Die ideale Güteziffer wird über diese Formel bestimmt:
 \begin{equation}
     \nu_{id} = \frac{T_1}{T_1 - T_2}
@@ -105,13 +213,28 @@ Die ideale Güteziffer wird über diese Formel bestimmt:
 \noindent
 Mit den berechneten Werten von Celsius in Kelvin umgewandelt eingesetzt ergibt sich:
 \begin{equation}
-    \nu_{id} = \frac{296.2955K}{296.2955K - 292.15K} = 71.4740
+    \nu_{id} = \frac{298,6277K}{298.6277K - 292.15K} = 46.1009
 \end{equation}
 \noindent
+Der Fehler der idealen Güteziffer wird über Gaußsche Fehlerfortpflanzung bestimmt:
+\begin{equation}
+    \sigma_{\nu_{id}}=\sqrt{\left(\frac{\partial \nu_{id}}{\partial T_1}\sigma_{T_1}\right)^2+ \left(\frac{\partial \nu_{id}}{\partial T_2}\sigma_{T_2}\right)^2}
+\end{equation}
+\begin{equation}
+    \sigma_{\nu_{id}}=\sqrt{\left(-\frac{T_2}{(T_1-T_2)^2}\sigma_{T_1}\right)^2+\left(\frac{T_1}{(T_1-T_2)^2}\sigma_{T_2}\right)^2}
+\end{equation}
+Durch einsetzen ergibt sich der Fehler:
+\begin{equation}
+    \sigma_{\nu_{id}} =4.8798
+\end{equation}
+\begin{equation}
+    \nu{id} = 46.1009 \pm 4.8798
+\end{equation}
 Die reale Güteziffer wird über die aufgenommene Wärmeenergie bestimmt:
 \begin{equation}
     \frac{\Delta Q_1}{\Delta t} = (m_1 c_w + m_k c_k) \frac{\Delta T_1}{\Delta t}
 \end{equation}
+
 \noindent
 Diese wird in folgende Formel eingesetzt:
 \begin{equation}
@@ -120,26 +243,49 @@ Diese wird in folgende Formel eingesetzt:
 \noindent
 Mit den jeweiligen Werten eingesetzt:
 \begin{equation}
-    \frac{\Delta Q_1}{\Delta t} = (3.35kg\cdot4.182\frac{kJ}{kgK} + 75\frac{J}{K}) \cdot \frac{^°C}{min} = 17.0810\frac{kj}{min}
+    \frac{\Delta Q_1}{\Delta t} = (3.35kg\cdot4.182\frac{kJ}{kgK} + 75\frac{J}{K}) \cdot 1.4625\frac{^°C}{min} = 20.5918\frac{kj}{min}
 \end{equation}
 \begin{equation}
-\nu_{real} = \frac{17.0810\frac{kj}{min}}{195W} = 1.4599
+    \nu_{real} = \frac{20.5918\frac{kj}{min}}{195W} = 1.8063
 \end{equation}
 \noindent
 Bei diesen Rechnungen wurden J in kJ und min in s umgerechnet und die Wattmenge der jeweiligen Minute aus der Messtabelle entnommen.
+
+Der Fehler der idealen Güteziffer wird über Gaußsche Fehlerfortpflanzung bestimmt:
+\begin{equation}
+    \sigma_{\nu_{real}}= \sqrt{\begin{aligned}
+    &\left(\frac{\partial\nu_{\mathrm{real}}}{\partial m_1}\sigma_{m_1}\right)^2 +\left(\frac{\partial\nu_{\mathrm{real}}}{\partial c_w}\sigma_{c_w}\right)^2 +\left(\frac{\partial\nu_{\mathrm{real}}}{\partial m_k}\sigma_{m_k}\right)^2\\
+    &+\left(\frac{\partial\nu_{\mathrm{real}}}{\partial c_k}\sigma_{c_k}\right)^2 +\left(\frac{\partial\nu_{\mathrm{real}}}{\partial T_W'}\sigma_{T_W'}\right)^2 +\left(\frac{\partial\nu_{\mathrm{real}}}{\partial N}\sigma_N\right)^2
+    \end{aligned}}
+\end{equation}
+
+\begin{equation}
+    \sigma_{\nu_{real}}= \sqrt{\begin{aligned}
+    &\left(\frac{c_wT_W'}{N}\sigma_{m_1}\right)^2 +\left(\frac{m_1T_W'}{N}\sigma_{c_w}\right)^2 +\left(\frac{c_kT_W'}{N}\sigma_{m_k}\right)^2 +\left(\frac{m_kT_W'}{N}\sigma_{c_k}\right)^2\\
+    &+\left(\frac{m_1c_w+m_kc_k}{N}\sigma_{T_W'}\right)^2+\left(-\frac{(m_1c_w+m_kc_k)T_W'}{N^2}\sigma_N\right)^2
+\end{aligned}}
+\end{equation}
+
+Durch einsetzen ergibt sich der Fehler:
+\begin{equation}
+    \sigma_{\nu_{real}} = 0.1485
+\end{equation}
+\begin{equation}
+    \nu{real} = 1.8063 \pm 0.1485
+\end{equation}
 \newline
-Die errechneten Zeiten, Temperatur, Differentialquotienten und Güteziffern für die jeweiligen Temperaturen $T_K$ sind in der folgenden Tabelle dargestellt.
+Die errechneten Güteziffern für die jeweiligen Temperaturen $T_K$ sind in der folgenden Tabelle dargestellt.
 \begin{table}
     \centering
-    \caption{Temperaturen, Zeiten, Differentialquotienten und Güteziffern zu den gewählten Temperaturen des kalten Reservoirs}
-    \begin{tblr}{c c c c c c c}
+    \caption{Güteziffern zu den gewählten Temperaturen des kalten Reservoirs}
+    \begin{tblr}{c c c}
         \toprule
-        $T_K$ in $^\circ\mathrm{C}$ & $T_W$ in $^\circ\mathrm{C}$ &$t$ in min & $T_K'$ in $\frac{^\circ\mathrm{C}}{\mathrm{min}}$ & $T_W'$ in $\frac{^\circ\mathrm{C}}{\mathrm{min}}$ & ideale Güte & reale Güte\\
+        $T_K$ in $^\circ\mathrm{C}$ & ideale Güte & reale Güte\\
         \midrule
-        19 & 23.1455 & 4.2190 & -1.2127 & 1.4625 & 71.4740 & 1.4599 \\
-        14.2 & 29.8891 & 7.0698 & -1.9519 & 1.5895 & 19.3153 & 2.3497\\
-        9.5 & 33.8975 & 9.6129 & -1.6402 & 1.5467 & 12.5852 & 1.9744\\
-        3  & 43.1554 & 16.2744 & -0.4813 & 1.2109 & 7.8770 & 0.5794\\
+        19 & 46.1009$\pm$4.8798 & 1.4599$\pm$ 0.1485 \\
+        14.2 & 19.3153$\pm$1.5760 & 1.7768$\pm$0.1461 \\
+        9.5 & 12.5852$\pm$0.9116 & 1.6503$\pm$0.1375\\
+        3  & 7.8770$\pm$0.5042 & 1.2921$\pm$0.1492\\
         \bottomrule
     \end{tblr}
 \end{table}
@@ -157,22 +303,75 @@ Diese Gleichung wird linearisiert durch $x = \frac{1}{T}$, $y = ln(p)$ und $a = 
     y = ax + b
 \end{equation}
 \noindent
-Es wird ein Fit dieser Form gewählt und durchgeführt für die Wertepaare(p,T) der Manometer. Er liefert die Werte $a =$ und $b =$.
+Es wird ein Fit dieser Form gewählt und durchgeführt für die gemessenen Drücke und den jeweiligen Temperaturen. Hierfür wurde Näherungsweise die Temperatur des Wassers genutzt. Für den Fit wurden die Werte beim Versuchsstart vernachlässigt, da bei diesen noch keine Kompression stattfand. Weiterhin wurden von $T_2$ und $p_a$ nur bis zum zehnten Wert betrachten, da danach eine Stagnierung des Druckes stattfindet und die Näherung der Temperatur unpassend wird. 
+Er liefert die Werte(\ref{fig:dampfdruckkurve}): 
+\newline
+\newline
+$a = -4197.666 (\pm 389.364)K$  
+\newline
+$b = 15.827 (\pm 1.292)$.
+\newline
 \newline
 \noindent
-Durch den Zusammenhang $a = \frac{L}{R}$ und $L_m = \frac{L}{M}$ ergibt sich:
+Der Fit ist in dem folgenden Diagramm dargestellt.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{v206/Dampfdruckkurve.pdf}
+    \caption{Fit der Dampfdruckkurve\cite{matplotlib,numpy,scipy}}
+    \label{fig:dampfdruckkurve}
+\end{figure}
+
+Durch den Zusammenhang $a = \frac{L}{R}$ und $L_m = \frac{L}{M}$ ergibt sich für die molare Gaskonstante $R =8.314\frac{J}{molK}$ und molare Masse $M =0.12091\frac{kg}{mol}$:
 \begin{equation}
-L_m = \frac{aR}{M} = =
+    L_m = -\frac{aR}{M} = \frac{4197.666K\cdot8.314\frac{J}{molK}}{0.12091\frac{kg}{mol}}=288.6394\frac{kJ}{kg}
+\end{equation}
+
+Der Fehler von $L_m$ wird über Gaußsche Fehlerfortpflanzung berechnet:
+\begin{equation}
+    \sigma_{L_m}= \sqrt{\left(\frac{\partial L_m}{\partial a}\sigma_a\right)^2+\left(\frac{\partial L_m}{\partial R}\sigma_R\right)^2+\left(\frac{\partial L_m}{\partial M}\sigma_M\right)^2}
+\end{equation}
+\begin{equation}
+    \sigma_{L_m}=\sqrt{\left(-\frac{R}{M}\sigma_a\right)^2\left(-\frac{a}{M}\sigma_R\right)^2\left(\frac{aR}{M^2}\sigma_M\right)^2}
+\end{equation}
+Es ergibt sich der Fehler:
+\begin{equation}
+    \sigma_{L_m} = 26.7734\frac{kJ}{kg}
+\end{equation}
+\begin{equation}
+    L_m = (288.6394\pm26.7734)\frac{kJ}{kg}
 \end{equation}
 \noindent
 Für den tatsächlichen Massendurchsatz wird die Formel für die aufgenommene Wärmeenergie benötigt und beispielhaft an die vorherigen Werte für 19°C berechnet.
 \begin{equation}
-\frac{\Delta Q_2}{\Delta t} = (m_2 c_w + m_k c_k) \frac{\Delta T_2}{\Delta t} = (3.35kg\cdot4.182\frac{kJ}{kgK} + 75\frac{J}{K}) \cdot (-1.2127=\frac{^\circ\mathrm{C}}{\mathrm{min}}) = -17.0805\frac{kj}{min}
+    \frac{\Delta Q_2}{\Delta t} = (m_2 c_w + m_k c_k) \frac{\Delta T_2}{\Delta t} = (3.35kg\cdot4.182\frac{kJ}{kgK} + 75\frac{J}{K}) \cdot (-1.2127=\frac{^\circ\mathrm{C}}{\mathrm{min}}) = -17.0805\frac{kj}{min}
 \end{equation}
 \noindent
 Diese wird in die Formel für Massendurchsatz eingesetzt und liefert:
 \begin{equation}
-    \frac{\Delta m}{\Delta t} = \frac{\Delta Q_2}{L_m \Delta t} = 
+    \frac{\Delta m}{\Delta t} = \frac{\Delta Q_2}{L_m \Delta t} = \frac{-17.0805\frac{kj}{min}}{288.6394\frac{kJ}{kg}} = -0.0592\frac{kg}{min}
+\end{equation}
+
+Der Fehler des Massendurchsatzes wird über Gaußsche Fehlerfortpflanzung berechnet:
+\begin{equation}
+    \sigma_{\frac{\Delta m}{\Delta t}}=
+    \sqrt{\begin{aligned}
+    &\left(\frac{\partial\frac{\Delta m}{\Delta t}}{\partial m_2}\sigma_{m_2}\right)^2+\left(\frac{\partial\frac{\Delta m}{\Delta t}}{\partial c_w}\sigma_{c_w}\right)^2+\left(\frac{\partial\frac{\Delta m}{\Delta t}}{\partial m_k}\sigma_{m_k}\right)^2\\
+    &+\left(\frac{\partial\frac{\Delta m}{\Delta t}}{\partial c_k}\sigma_{c_k}\right)^2+\left(\frac{\partial\frac{\Delta m}{\Delta t}}{\partial T_K'}\sigma_{T_K'}\right)^2+\left(\frac{\partial\frac{\Delta m}{\Delta t}}{\partial L_m}\sigma_{L_m}\right)^2
+    \end{aligned}}
+\end{equation}
+\begin{equation}
+    \sigma_{\frac{\Delta m}{\Delta t}}=
+    \sqrt{\begin{aligned}
+    &\left(\frac{c_wT_K'}{L_m}\sigma_{m_2}\right)^2\left(\frac{m_2T_K'}{L_m}\sigma_{c_w}\right)^2\left(\frac{c_kT_K'}{L_m}\sigma_{m_k}\right)^2\left(\frac{m_kT_K'}{L_m}\sigma_{c_k}\right)^2\\
+    &+\left(\frac{m_2c_w+m_kc_k}{L_m}\sigma_{T_K'}\right)^2\left(-\frac{(m_2c_w+m_kc_k)T_K'}{L_m^2}\sigma_{L_m}\right)^2
+    \end{aligned}}
+\end{equation}
+Es ergibt sich der Fehler:
+\begin{equation}
+    \sigma_{\frac{\Delta m}{\Delta t}} = 0.0185\frac{kJ}{kg}
+\end{equation}
+\begin{equation}
+    \frac{\Delta m}{\Delta t} = (288.6394\pm0.0185)\frac{kJ}{kg}
 \end{equation}
 \noindent
 Die errechneten Massendurchsätze sind in der folgenden Tabelle dargestellt.
@@ -183,29 +382,62 @@ Die errechneten Massendurchsätze sind in der folgenden Tabelle dargestellt.
         \toprule
         $T_K$ in $^\circ\mathrm{C}$ & $\frac{\Delta m}{\Delta t}$ in $\frac{kg}{min}$ \\
         \midrule
-        19 & a \\
-        14.2 & a \\
-        9.5 & a \\
-        3 & a \\
+        19 & -0.0592$\pm$0.0185 \\
+        14.2 & -0.0952$\pm$0.0159 \\
+        9.5 & -0.0800$\pm$0.0137 \\
+        3 & -0.0235$\pm$0.0110 \\
         \bottomrule
     \end{tblr}
 \end{table}
 
 \subsection{Mechanische Kompressorleistung}
 
-Es wird für die vorher gewählten Temperaturen die mechanische Kompressorleistung berechnet. Wobei hier wieder beispielhaft die Rechnungen bei 19°C bzw. 292.15 kelvin aufgeführt sind. Dafür wird die allgemeine Gasgleichung für $\rho_0$ und $\rho$ genommen und umgestellt.
+Es wird für die vorher gewählten Temperaturen die mechanische Kompressorleistung berechnet. Wobei hier wieder beispielhaft die Rechnungen bei 19°C bzw. 292.15 kelvin aufgeführt sind. Dafür wird die allgemeine Gasgleichung für $\rho_0$ und $\rho$ genommen und umgestellt.$\rho_0$ ist bei 1 bar und 0°C und hat einen Wert von $\rho_0 = 5.51\frac{g}{l}$.
 \begin{equation}
     \rho = \rho_0\cdot\frac{p_aT_0}{p_0T} = 5.51\frac{g}{l}\frac{3Bar\cdot273.15K}{1Bar\cdot292.15K}= 15.45\frac{g}{l}
 \end{equation}
 \noindent
+Für die Fehler der Dichte wird die Gaußsche Fehlerfortpflanzung gewählt:
+\begin{equation}
+    \sigma_\rho=\sqrt{\left(\frac{\partial\rho}{\partial\rho_0}\sigma_{\rho_0}\right)^2+\left(\frac{\partial\rho}{\partial p_a}\sigma_{p_a}\right)^2+\left(\frac{\partial\rho}{\partial T_0}\sigma_{T_0}\right)^2+\left(\frac{\partial\rho}{\partial p_0}\sigma_{p_0}\right)^2+\left(\frac{\partial\rho}{\partial T}\sigma_T\right)^2}
+\end{equation}
+
+\begin{equation}
+    \sigma_\rho=\sqrt{\left(\frac{p_aT_0}{p_0T}\sigma_{\rho_0}\right)^2+\left(\frac{\rho_0T_0}{p_0T}\sigma_{p_a}\right)^2+\left(\frac{\rho_0p_a}{p_0T}\sigma_{T_0}\right)^2+\left(-\frac{\rho_0p_aT_0}{p_0^2T}\sigma_{p_0}\right)^2+\left(-\frac{\rho_0p_aT_0}{p_0T^2}\sigma_T\right)^2}
+\end{equation}
+Es ergibt sich für den Fehler:
+\begin{equation}
+    \sigma_\rho= 0.0355\frac{g}{l}
+\end{equation}
+
+\begin{equation}
+    \rho = (15.45\pm0.0355)\frac{g}{l}
+\end{equation}
 Mit der Formel für die mechanische Kompressorleistung:
 \begin{equation}
-N_{mech} = \frac{1}{\kappa - 1} \left( p_b \sqrt[\kappa]{\frac{p_a}{p_b}} - p_a \right) \frac{1}{\rho} \frac{\Delta m}{\Delta t} 
+    N_{mech} = \frac{1}{\kappa - 1} \left( p_b \sqrt[\kappa]{\frac{p_a}{p_b}} - p_a \right) \frac{1}{\rho} \frac{\Delta m}{\Delta t} 
 \end{equation}
 \noindent
-Es ergibt sich für mit eingesetzten Werten:
+Es ergibt sich für mit eingesetzten Werten aus den Tabellen:
 \begin{equation}
-    N_{mech} = \frac{1}{1.14 - 1} \left( 8Bar\sqrt[1.14]{\frac{3Bar}{8Bar}} - 3Bar \right) \frac{1}{15.45\frac{g}{l}} \frac{\Delta m}{\Delta t} =
+    N_{mech} = \frac{1}{1.14 - 1} \left( 8Bar\sqrt[1.14]{\frac{3Bar}{8Bar}} - 3Bar \right) \frac{1}{0.01545\frac{kg}{l}}\cdot(-0.0592\frac{kg}{min}) = -10.5105 \frac{Bar\cdot l}{min} = -17.52W
+\end{equation}
+
+Der Fehler der mechanische Kompressionsleistung wird wieder über Gaußsche Fehlerfortpflanzung berechnet:
+\begin{equation}
+    \sigma_{N_{mech}}=
+    \sqrt{\begin{aligned}
+    &\left(\frac{\partial N_{mech}}{\partial p_a}\sigma_{p_a}\right)^2+\left(\frac{\partial N_{mech}}{\partial p_b}\sigma_{p_b}\right)^2+\left(\frac{\partial N_{mech}}{\partial\kappa}\sigma_\kappa\right)^2+\left(\frac{\partial N_{mech}}{\partial\frac{\Delta m}{\Delta t}}\sigma_{\frac{\Delta m}{\Delta t}}\right)^2\\
+    &+\left(\frac{\partial N_{mech}}{\partial\rho}\sigma_\rho\right)^2
+    \end{aligned}}
+\end{equation}
+
+Es folgt für den Fehler:
+\begin{equation}
+    \sigma_{N_{mech}} = 5.59
+\end{equation}
+\begin{equation}
+    N_{mech} = -17.52W \pm
 \end{equation}
 Die berechneten mechanischen Kompressorleistungen sind in der folgenden Tabelle aufgeführt.
 \begin{table}[H]
@@ -215,10 +447,10 @@ Die berechneten mechanischen Kompressorleistungen sind in der folgenden Tabelle 
         \toprule
         $T_K$ in $^\circ\mathrm{C}$ & $N_{mech}$ in W \\
         \midrule
-        19 & a \\
-        14.2 & a \\
-        9.5 & a \\
-        3 & a \\
+        19 & -17.52$\pm$5.59 \\
+        14.2 & -29.63$\pm$5.22 \\
+        9.5 & -27.11$\pm$5.05 \\
+        3 & -9.05$\pm$4.85 \\
         \bottomrule
     \end{tblr}
 \end{table}
@@ -235,4 +467,5 @@ Auch die Präsenz des Drosselventils führt zu Verlusten, da dieses um die Wärm
 \newline
 \noindent
 Aus all diesen Gründen ist die reale Güteziffer, vor allem zu Beginn des Experiments weitaus schlechter als die ideale Wärmepumpe es wäre.
-
+\subsubsection{Fehlerrechnung}
+Die durchgeführten Fehlerrechnungen können nur als Teilfehler gesehen werden, da alle beim Messen abgelesenen Werte als genaue Werte genommen werden. Dies ist der Nichtvorhandenheit einer Ungenauigkeit der Messinstrumente zuzuschreiben. Weiterhin kann das Ablesen der verschiedenen Werte nicht gleichzeitig beim genauen Minutentakt geschehen, wodurch diese eine zuzätzliche Ungenauigkeit erhalten.

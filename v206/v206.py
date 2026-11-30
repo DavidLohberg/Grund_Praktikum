@@ -31,12 +31,7 @@ pb = np.array([
     11.10, 11.50, 11.60, 12.00, 12.20, 12.50,
     12.80, 13.00
 ])
-T_a = np.array([
 
-])
-T_b = np.array([
-
-])
 # Temperaturenplot
 fig, ax = plt.subplots()
 
@@ -114,25 +109,25 @@ plt.show()
 
 
 # Celsius -> Kelvin
-Ta_K = T_a + 273.15
-Tb_K = T_b + 273.15
+T_2 = T2 + 273.15
+T_1 = T1 + 273.15
 
 # Minute 0 ausschließen
-Ta_K = Ta_K[1:]
-Tb_K = Tb_K[1:]
-pa = pa[1:]
+T_1 = T_1[1:]
+T_2 = T_2[1:11]
+pa = pa[1:11]
 pb = pb[1:]
 
 # Zusammenführung der beiden Zweige (Näherung)
-T = np.concatenate((Tb_K, Ta_K))
+T = np.concatenate((T_2, T_1))
 p = np.concatenate((pa, pb))
 
 # Linearisierung
 x = 1 / T
-y = np.log(p / 1.0)  # p in bar; Referenzdruck 1 bar
+y = np.log(p)  # p in bar; Referenzdruck 1 bar
 
 # Linearer Fit: y = a*x + b
-a, b, cov = np.polyfit(x, y, 1)
+(a, b), cov = np.polyfit(x, y, 1, cov=True)
 
 sigma_a = np.sqrt(cov[0, 0])
 sigma_b = np.sqrt(cov[1, 1])
