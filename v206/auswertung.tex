@@ -45,6 +45,7 @@ Die Temperaturverlaufskurve ist in dem folgenden Diagramm dargestellt.
     \caption{Temperaturverlauf im Verlaufe der Zeit \cite{matplotlib,numpy,scipy}}
     \label{fig:temperaturverlauf}
 \end{figure}
+\noindent
 Für $T_W$ wird die Form $T(t) = \frac{A\,t^\alpha}{1+B\,t^\alpha}+C$ gewählt. 
 \noindent
 Aus diesem Fit ergeben sich für die Parameter, jeweils mit Fehler(\ref{fig:fitfunktionen}):
@@ -80,6 +81,7 @@ Beide Fits sind in dem folgenden Diagramm dargestellt.
     \caption{Fit der Temperaturenkurven in Zeitabhängigkeit\cite{matplotlib,numpy,scipy}}
     \label{fig:fitfunktionen}
 \end{figure}
+\noindent
 Aus den dadurch entstehenden Funktionen $T_W(t) = \frac{A_W\,t^\alpha_W}{1+B_W\,t^\alpha_W}+C$ und $T_K(t) = \frac{A_K}{1+B_K\,t^\alpha_K}$ werden die Ableitungen gebildet, da diese äquivalent zum Differentialquotienten sind. 
 \begin{equation}
     T_K'(t) = -\frac{A_KB_K\alpha_K t^{\alpha_K-1}}{(1+B_Kt^\alpha_K)^2}
@@ -130,7 +132,6 @@ Dieser Zeitpunkt wird nun in die Ableitungen und in die Funktion für das warme 
     T_W'(t) = \frac{0.53°Cmin^{-1.53}\cdot1.53\cdot4.2190min^{1.53-1}}{(1+0.0012min^{-1.53}\cdot4.2190min^{1.53})^2} = 1.4625\frac{^°C}{min}
 \end{equation}
 \noindent
-
 Die Fehler dieser Werte werden über die Gaußsche Fehlerfortpflanzung bestimmt.
 \newline
 \newline
@@ -250,7 +251,7 @@ Mit den jeweiligen Werten eingesetzt:
 \end{equation}
 \noindent
 Bei diesen Rechnungen wurden J in kJ und min in s umgerechnet und die Wattmenge der jeweiligen Minute aus der Messtabelle entnommen.
-
+\noindent
 Der Fehler der idealen Güteziffer wird über Gaußsche Fehlerfortpflanzung bestimmt:
 \begin{equation}
     \sigma_{\nu_{real}}= \sqrt{\begin{aligned}
@@ -265,7 +266,7 @@ Der Fehler der idealen Güteziffer wird über Gaußsche Fehlerfortpflanzung best
     &+\left(\frac{m_1c_w+m_kc_k}{N}\sigma_{T_W'}\right)^2+\left(-\frac{(m_1c_w+m_kc_k)T_W'}{N^2}\sigma_N\right)^2
 \end{aligned}}
 \end{equation}
-
+\noindent
 Durch einsetzen ergibt sich der Fehler:
 \begin{equation}
     \sigma_{\nu_{real}} = 0.1485
@@ -320,7 +321,7 @@ Der Fit ist in dem folgenden Diagramm dargestellt.
     \caption{Fit der Dampfdruckkurve\cite{matplotlib,numpy,scipy}}
     \label{fig:dampfdruckkurve}
 \end{figure}
-
+\noindent
 Durch den Zusammenhang $a = \frac{L}{R}$ und $L_m = \frac{L}{M}$ ergibt sich für die molare Gaskonstante $R =8.314\frac{J}{molK}$ und molare Masse $M =0.12091\frac{kg}{mol}$:
 \begin{equation}
     L_m = -\frac{aR}{M} = \frac{4197.666K\cdot8.314\frac{J}{molK}}{0.12091\frac{kg}{mol}}=288.6394\frac{kJ}{kg}
@@ -350,7 +351,7 @@ Diese wird in die Formel für Massendurchsatz eingesetzt und liefert:
 \begin{equation}
     \frac{\Delta m}{\Delta t} = \frac{\Delta Q_2}{L_m \Delta t} = \frac{-17.0805\frac{kj}{min}}{288.6394\frac{kJ}{kg}} = -0.0592\frac{kg}{min}
 \end{equation}
-
+\noindent
 Der Fehler des Massendurchsatzes wird über Gaußsche Fehlerfortpflanzung berechnet:
 \begin{equation}
     \sigma_{\frac{\Delta m}{\Delta t}}=
@@ -422,7 +423,7 @@ Es ergibt sich für mit eingesetzten Werten aus den Tabellen:
 \begin{equation}
     N_{mech} = \frac{1}{1.14 - 1} \left( 8Bar\sqrt[1.14]{\frac{3Bar}{8Bar}} - 3Bar \right) \frac{1}{0.01545\frac{kg}{l}}\cdot(-0.0592\frac{kg}{min}) = -10.5105 \frac{Bar\cdot l}{min} = -17.52W
 \end{equation}
-
+\noindent
 Der Fehler der mechanische Kompressionsleistung wird wieder über Gaußsche Fehlerfortpflanzung berechnet:
 \begin{equation}
     \sigma_{N_{mech}}=
@@ -431,7 +432,7 @@ Der Fehler der mechanische Kompressionsleistung wird wieder über Gaußsche Fehl
     &+\left(\frac{\partial N_{mech}}{\partial\rho}\sigma_\rho\right)^2
     \end{aligned}}
 \end{equation}
-
+\noindent
 Es folgt für den Fehler:
 \begin{equation}
     \sigma_{N_{mech}} = 5.59
