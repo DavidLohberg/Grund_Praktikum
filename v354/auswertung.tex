@@ -1,19 +1,20 @@
-In den Versuchen hatten die verwendeten Bauteile folgende Werte, welche im folgenden
+In den Versuchen haben die verwendeten Bauteile folgende Werte, welche im folgenden
 für die Auswertung verwendet werden:
 \begin{itemize}
-    \item Widerstand 1: $R_1 = 48,1 \pm 0,1 \mathrm{ohm}$
-    \item Widerstand 2: $R_2 =509,5 \pm 0,5 \mathrm{ohm}$
-    \item Kondensator: $C = 2,089 \pm 0,006 \mathrm{nF}$
-    \item Spule: $L = 10,11 \pm 0,03 \mathrm{mH}$
+    \item Widerstand 1: $R_1 = (48,1 \pm 0,1) \unit{\ohm}$
+    \item Widerstand 2: $R_2 = (509,5 \pm 0,5) \unit{\ohm}$
+    \item Kondensator: $C = (2,089 \pm 0,006) \unit{\nF}$
+    \item Spule: $L = (10,11 \pm 0,03) \unit{\mH}$
 \end{itemize}
 \subsection{Zeitabhängikeit der Amplitude}
-Um die Zeitabhängigkeit der Amplitude zu bestimmen, wurde die Spannung $U$ in Abhängigkeit der Zeit $t$ gemessen. 
+Um die Zeitabhängigkeit der Amplitude zu bestimmen, wird die Spannung $U$ in Abhängigkeit der Zeit $t$ gemessen. 
 Die Messwerte sind in Tabelle 1 dargestellt. 
 \begin{table}[H]
     \centering
+    \caption{Messreihe zur Zeitabhängigkeit der Amplitude}
     \begin{tblr}{c c c}
     \toprule
-    $Messung$ & $Spannung$  U in V & Zeit $t$ in $\mu$s \\
+    Messung & Spannung  $U[V]$ & Zeit $t[\mu s]$ \\
     \midrule
     $T_0$ & 0.62 & 20 \\
     $T_1$ & 0.57 & 30 \\
@@ -33,12 +34,11 @@ Die Messwerte sind in Tabelle 1 dargestellt.
     $T_{15}$ & 0.16 & 240 \\
     \bottomrule 
     \end{tblr}
-    \caption{Messreihe zur Zeitabhängigkeit der Amplitude}
 \end{table}
 \noindent
-Die Zeit wurde in delta t gemessen, da die Zeit zwischen den einzelnen Peaks der Spannung gemessen wurde.
-Die Spannung wurde über die Peak-to-Peak Methode bestimmt, und dann durch zwei geteilt, um die Amplitude zu erhalten.
-Aus den Messwerten wurde ein Fit der Form $U(t) = U_0 \cdot e^{-\frac{R}{2L}t}$ durchgeführt, um den Widerstand R zu bestimmen.
+Die Zeit wird zwischen den einzelnen Peaks der Spannung gemessen, und dann entsprechend aufsummiert.
+Die Spannung wurde über die Peak-to-Peak Methode bestimmt, und nach $U = \frac{U_{pp}}{2}$ umgerechnet.
+Aus den Messwerten wurde ein Fit der Form $U(t) = a e^{(b \cdot t)}$ durchgeführt, um den Widerstand R aus $U(t) = U_0 \cdot e^{(-\frac{R}{2L} \cdot t)}$ zu bestimmen.
 Die Messwerte und der Fit sind in Abbildung 3 dargestellt.
 \begin{figure}[H]
     \centering
@@ -48,21 +48,31 @@ Die Messwerte und der Fit sind in Abbildung 3 dargestellt.
 \end{figure}
 \noindent
 Der Fit wurde in der Form $f(x) = a \cdot e^{b \cdot x}$ durchgeführt, wobei $a$ und $b$ die Fitparameter sind.
-Aus dem Fit wurde der Wiederstand R bestimmt(\ref{fig:exp_abfall}). Der Fit ergab einen Wert von $b = -6449.56 \pm 102,52 \mathrm{Hz}$. Daraus ergibt sich ein Widerstand von:
+Aus dem Fit wurde der Wiederstand R bestimmt(\ref{fig:exp_abfall}). Der Fit ergab die Werte $a = (0.64 \pm 0.01)\unit{V}$ und $b = (-6449.56 \pm 102,52) \mathrm{Hz}$. Daraus ergibt sich ein Widerstand von:
 \begin{equation}
     R_{\text{Fit}} = 2 \cdot L \cdot b \cdot (-1) = 130,39 \mathrm{\Omega}
 \end{equation}
 Die Ungenauigkeit des Widerstands wurde über die Fehlerfortpflanzung bestimmt. Die Fehlerfortpflanzung ergibt sich aus der Formel:
 \begin{equation}
-    \Delta R = \sqrt{(\frac{\partial R}{\partial L} \cdot \Delta L)^2 + (\frac{\partial R}{\partial b} \cdot \Delta b)^2}
+    \Delta R = \sqrt{\left(\frac{\partial R}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial R}{\partial b} \cdot \Delta b\right)^2}
 \end{equation}
 Damit ergibt sich eine folgende Ungenauigkeit des Widerstands:
 \begin{gather}
     \Delta R = 2 \cdot \sqrt{(b \cdot \Delta L)^2 + (L \cdot \Delta b)^2} = 2 \\
-    \sqrt{(6449,56 \cdot 0,03)^2 +(10,11 \cdot 102,52)^2} = 2,08 \mathrm{\Omega}\\
+    \sqrt{(6449,56[\unit{Hz}] \cdot 0,03[\unit{mH}])^2 +(10,11[\unit{mH}] \cdot 102,52[\unit{Hz}])^2} = 2,08 \mathrm{\Omega}\\
     R_{\text{Fit}} = 130,39 \pm 2,08 \mathrm{\Omega}
 \end{gather}
-
+Die Abklingdauer $\tau$ lässt sich über die Formel $\tau = \frac{2L}{R}$ bestimmen. Damit ergibt sich eine Abklingdauer von:
+\begin{equation}
+    \tau = \frac{2L}{R} = \frac{2 \cdot 10,11[\unit{mH}]}{130,39[\unit{\Omega}]} = 0,155 \mathrm{ms}
+\end{equation}
+mit einer Ungenauigkeit von:
+\begin{gather}
+    \Delta \tau = \sqrt{\left(\frac{\partial \tau}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial \tau}{\partial R} \cdot \Delta R\right)^2} \\
+    \Delta \tau = \sqrt{\left(\frac{2}{130,39[\unit{\Omega}]} \cdot 0,03[\unit{mH}]\right)^2 + \left(-\frac{2 \cdot 10,11[\unit{mH}]}{130,39^2[\unit{\Omega^2}]} \cdot 2,08[\unit{\Omega}]\right)^2} = 0,003 \mathrm{ms}
+\end{gather}
+Damit ergibt sich eine Abklingdauer von:$ \tau = (0,155 \pm 0,003) \mathrm{ms}$
+)
 \subsection{Aperiodischer Grenzfall}
 Der Widerstand, der für den Aperiodischen Grenzfall benötigt wird, lässt sich mit folgender Formel bestimmen:
 \begin{equation}
@@ -79,7 +89,7 @@ mit einer Ungenauigkeit von:
 \end{gather}
 Damit ergibt sich ein Widerstand von:
 \begin{equation}
-    R_{\text{Theorie}} = 4399,83 \pm 6,57 \mathrm{\Omega}
+    R_{\text{Theorie}} = (4399,83 \pm 6,57) \mathrm{\Omega}
 \end{equation}
 Der Aperiodische Grenzfall wurde über ein vestellbaren Widerstand bestimmt, der zwischen 1 und 10000 Ohm einstellbar ist.
  Der Widerstand wurde zunächst auf seinen Maximalwert eingestellt und dann langsam verringert, bis der Aperiodische Grenzfall eintrat. 
@@ -94,7 +104,7 @@ wurde die Spannung des Kondensators $U_C$ und die Spannung des Erregers $U_{Err}
     \caption{Frequenzabhängigkeit der Kondensatorspannung und Phase}
     \begin{tblr}{c c c c}
     \toprule
-    Frequenz in $kHz$ & $U_C$ in V & $U_{Err}$ in V & Verschiebung um $\mu s$ \\
+    Frequenz $f[kHz]$ & $U_C [V]$ & $U_{Err} [V]$ & Verschiebung$\Delta t[\mu s]$ \\
     \midrule
     10.0 & 1.05 & 0.8 & 0 \\
     20.0 & 1.25 & 0.8 & 0\\

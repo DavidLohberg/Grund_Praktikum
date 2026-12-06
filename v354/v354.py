@@ -48,7 +48,7 @@ plt.xlabel("f[kHz]", fontsize=12)
 plt.ylabel("UC/U0", fontsize=12)
 plt.grid(True)
 plt.legend(loc = 'upper left')
-plt.savefig ('Spannungsamplitude.pdf')
+plt.savefig ("Spannungsamplitude.pdf")
 #Spannungsabfall
 mess_Spannungen = np.array([
     1.24, -1.14, 1.06, -0.96, 0.86, -0.80, 0.72, -0.66, 0.6,
@@ -77,13 +77,13 @@ plt.xlabel("t[s]", fontsize=12)
 plt.ylabel("U[V]", fontsize=12)
 plt.grid(True)
 plt.legend()
-plt.savefig ('Exp_Abfall.pdf')
+plt.savefig ("Exp_Abfall.pdf")
 #Wiederrstandsberechnung
 r = 2*b *L *(-1)
 print(r)
 errors = np.sqrt(np.diag(cov))
 print(errors)
-
+print(a  ,  b)
 #arctan2 
 T = 1/(mess_frequenz * 1000)
 a = np.array([
