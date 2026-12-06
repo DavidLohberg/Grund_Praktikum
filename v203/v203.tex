@@ -1,0 +1,33 @@
+\input{header.tex}
+\input{commands.tex}
+
+\subject{VERSUCH 206}
+\title{Wärmepumpe}
+\date{%
+  Durchführung: 24.11.2026
+  \hspace{3em}
+  Abgabe: 01.12.2026
+}
+\usepackage{subcaption}
+\usepackage[section, below]{placeins}
+\usepackage[]{caption} % Captions schöner machen
+\usepackage{comment}
+\FloatBarrier
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+\section{Zielsetzung}
+\input{v206/zielsetzung.tex}
+\section{Theorie}
+\input{v206/theorie.tex}
+%\section{Aufbau und Durchführung}
+\input{v206/ausfuehrung.tex}
+\section{Auswertung und Diskussion}
+\input{v206/auswertung.tex}
+\printbibliography{}
+\section{Code}
+\inputminted{python3}{v206/v206.py}
+\end{document}  
