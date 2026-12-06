@@ -72,30 +72,35 @@ mit einer Ungenauigkeit von:
     \Delta \tau = \sqrt{\left(\frac{2}{130,39[\unit{\Omega}]} \cdot 0,03[\unit{mH}]\right)^2 + \left(-\frac{2 \cdot 10,11[\unit{mH}]}{130,39^2[\unit{\Omega^2}]} \cdot 2,08[\unit{\Omega}]\right)^2} = 0,003 \mathrm{ms}
 \end{gather}
 Damit ergibt sich eine Abklingdauer von:$ \tau = (0,155 \pm 0,003) \mathrm{ms}$
-)
+
 \subsection{Aperiodischer Grenzfall}
-Der Widerstand, der für den Aperiodischen Grenzfall benötigt wird, lässt sich mit folgender Formel bestimmen:
+Der Widerstand, der für den Aperiodischen Grenzfall benötigt wird, lässt sich mit \ref{eq:aperiodisch} den bestimmen:
 \begin{equation}
-    R_{\text{Theorie}} = 2 \cdot \sqrt{\frac{L}{C}}
-\end{equation}
-Damit ergibt sich ein Widerstand von:
-\begin{equation}
-    R_{\text{Theorie}} = 2 \cdot \sqrt{\frac{10,11 \cdot 10^{-3}}{2,089 \cdot 10^{-6}}} = 4399,83 \mathrm{\Omega}
+    R_{\text{Theorie}} = 2 \cdot \sqrt{\frac{10,11 \cdot 10^{-3}\unit{H}}{2,089 \cdot 10^{-9}\unit{F}}} =4399,83 \mathrm{\Omega}
 \end{equation}
 mit einer Ungenauigkeit von:
 \begin{gather}
-    \Delta R = \sqrt{(\frac{\partial R}{\partial L} \cdot \Delta L)^2 + (\frac{\partial R}{\partial C} \cdot \Delta C)^2}\\
-    \Delta R = 2 \cdot \sqrt{(\frac{1}{2} \cdot \frac{1}{\sqrt{L \cdot C}} \cdot \Delta L)^2 + (-\frac{1}{2} \cdot \frac{L}{C^{\frac{3}{2}}} \cdot \Delta C)^2}
+    \Delta R = \sqrt{\left(\frac{\partial R}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial R}{\partial C} \cdot \Delta C\right)^2} \\
+    \Delta R = 2 \cdot \sqrt{\left(\frac{1}{2} \cdot \frac{1}{\sqrt{L \cdot C}} \cdot \Delta L\right)^2 + \left(-\frac{1}{2} \cdot \sqrt{\frac{L}{C^3}} \cdot \Delta C\right)^2}
 \end{gather}
-Damit ergibt sich ein Widerstand von:
 \begin{equation}
-    R_{\text{Theorie}} = (4399,83 \pm 6,57) \mathrm{\Omega}
+\begin{split}
+\Delta R &= 2 \cdot \sqrt{\begin{aligned}
+&\left(\frac{1}{2} \cdot \frac{1}{\sqrt{10{,}11 \cdot 10^{-3}\,\unit{H} \cdot 2{,}089 \cdot 10^{-9}\,\unit{F}}} \cdot 0{,}03\cdot 10^{-3}\,\unit{H}\right)^{2} \\
+&+ \left(-\frac{1}{2} \cdot \sqrt{\frac{10{,}11 \cdot 10^{-3}\,\unit{H}}{(2{,}089 \cdot 10^{-9}\,\unit{F})^{3}}} \cdot 0{,}006\cdot 10^{-9}\,\unit{F}\right)^{2}
+\end{aligned}}
+\approx 9,08 \mathrm{\Omega}
+\end{split}
+\end{equation}
+Damit ergibt sich ein theoretischer Widerstand für den Aperiodischen Grenzfall von:
+\begin{equation}
+    R_{\text{Theorie}} = (4399,83 \pm 9,08) \mathrm{\Omega}
 \end{equation}
 Der Aperiodische Grenzfall wurde über ein vestellbaren Widerstand bestimmt, der zwischen 1 und 10000 Ohm einstellbar ist.
  Der Widerstand wurde zunächst auf seinen Maximalwert eingestellt und dann langsam verringert, bis der Aperiodische Grenzfall eintrat. 
  Danach wurde der Widerstand auf seinen Minimalwert eingestellt und langsam erhöht, bis der Aperiodische Grenzfall eintrat. 
-Der Aperiodische Grenzfall trat beim ersten Versuch bei einem Widerstand von $R_{\text{exp1}} \approx 3200 \mathrm{\Omega}$ ein.
-Beim Zweiten Versuch trat der Aperiodische Grenzfall bei einem Widerstand von $R_{\text{exp2}} \approx 3160 \mathrm{\Omega}$ ein.
+Der Aperiodische Grenzfall trat beim ersten Versuch bei einem Widerstand von $R_{\text{exp1}} = 3200 \mathrm{\Omega}$ ein.
+Beim Zweiten Versuch trat der Aperiodische Grenzfall bei einem Widerstand von $R_{\text{exp2}} = 3160 \mathrm{\Omega}$ ein.
 \subsection{Frequenzabhängigkeit der Kondensatorspannung und Phase}
 Um die Frequenzabhängigkeit der Kondensatorspannung und der Phase zu bestimmen, 
 wurde die Spannung des Kondensators $U_C$ und die Spannung des Erregers $U_{Err}$ in Abhängigkeit der Frequenz $f$ gemessen, siehe Tabelle 2.
