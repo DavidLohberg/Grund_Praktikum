@@ -1,5 +1,41 @@
-Stoffe liegen in verschiedenen Aggregatzuständen, fest, flüssig und gasförmig, vor. In welchem dieser Phasen sich, zum Beispiel Wasser, befindet ist abhängig von Druck p und der Temperatur T des Systems und lässt sich in einem Zustandsdiagramm, wie Abbildung (), darstellen.
+Stoffe liegen in verschiedenen Aggregatzuständen, fest, flüssig und gasförmig, vor. In welchem dieser Phasen sich, zum Beispiel Wasser, befindet ist abhängig von Druck p und der Temperatur T des Systems und lässt sich in einem Zustandsdiagramm, wie Abbildung (ref{fig:Zustandsdiagramm}), darstellen.\cite{v203}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{v203/Zustandsdiagramm.png}
+    \caption{Qualitative Darstellung eines Zustandsdiagrammes von Wasser\cite{v203}}
+    \label{fig:Zustandsdiagramm}
+\end{figure}
 
 Wie hier bei dem Beispiel von Wasser, werden die jeweiligen Phasenbereiche durch Kurven begrenzt. Innerhalb der durch diese Kurven begrenzten Bereiche kann der Stoff jede Temperatur und jeden Druck annehmen, er hat also zwei Freiheitsgrade. Bei Annäherung an die Kurven existieren zwei Phasen nebeneinander und die Freiheitsgrade werden auf einen reduziert, man kann also einer Temperatur einem Druck zuordnen und umgekehrt. 
 Der Punkt an dem sich alle drei Phasengrenzen treffen wird Tripelpunkt genannt. Alle drei Phasen existieren nebeneinander und er existiert bei genau einer Temperatur und einem Druck. Der sogenannte Kritische Punkt ist der Punkt an dem kein Unterschied zwischen flüssiger und gasförmiger Phase mehr gemacht werden kann. Die Kurve zwischen diesen beiden Punkten wird Dampfdruckkurve genannt. Ihr Verlauf wird durch die molare Verdampfungswärme L bestimmt. Sie ist die Energie, die benötigt wird um einen Mol eines flüssigen Stoffes in Dampf gleicher Temperatur umzuwandeln. Sie ist stoffspezifisch und temperaturabhängig, kann jedoch in einem bestimmten Temperaturbereich als annähernd konstant angenommen werden. 
+Sie setzt sich aus der inneren Verdampfungswärme $L_i$ und der äußeren Verdampfungswärme $L_a$ zusammen. Erstere ist die Arbeit, die beim Prozess der Verdampfung aufgebracht wird um die molekularen Anziehungskräfte zu überwinden. Letztere ist die Energie die zur Ausdehnung des Wasservolumens vom flüssigen Volumen $V_F$ zum Dampfvolumen $V_D$ benötigt wird. Es ergibt sich also die Gleichung \cite{v203}
+\begin{equation}
+    L = L_i + L_a
+\end{equation}
+Der Vorgang der Verdampfung und Kondensation in Abhängigkeit von Volumen und Druck kann in einem Kreisprozess, wie in Abbildung (ref{fig:Kreisprozess}), dargesltellt werden.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{v203/Kreisprozess.png}
+    \caption{Qualitative Darstellung eines Kreisprozesses für die Verdampfung und Kondensation von Wasser in einem p-V-Diagramm\cite{v203}}
+    \label{fig:Kreisprozess}
+\end{figure}
+
+Aus dem in Abbildung (ref{fig:Kreisprozess}) dargestellten Kreisprozess lässt sich eine Differentialgleichung für die Dampfdruckkurve herleiten. Sie heißt die Clausius-Clapeyronsche Gleichung
+\begin{equation}
+    (V_D - V_F)dp = \frac{L}{T}dT
+\end{equation}
+und ihre Integration wird über Näherungsannahmen vereinfacht.\cite{v203}
+\newline
+Es wird zunächst angenommen, dass eine weitaus niedrigere Temperatur als die beim kritischen Punkt vorliegt. Weiterhin soll das Volumen der Flüssigkeit $V_F$ im Vergleich zum Volumen des Dampfes $V_D$ vernachlässigbar sein und letzteres über die ideale Gasgleichung
+\begin{equation}
+    V_D(p,T) = R\frac{T}{p}
+\end{equation}
+beschrieben werden. Hierbei ist p der Druck, V das Volumen, T die Temperatur und R die allgemeine Gaskonstante.
+Letztlich wird die Verdampfungswärme als konstant angenommen. 
+Unter diese Annahmen wird die Clausius-Clapeyronsche Gleichung integrigriert und es ergibt sich eine Exponentialgleichung
+\begin{equation}
+    p = p_0\exp\left(-\frac{L}{R}\frac{1}{T}\right)
+\end{equation}    
+die den Verlauf der Dampfdruckkurve beschreibt.\cite{v203}
