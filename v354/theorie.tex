@@ -11,78 +11,96 @@ Es wird von einer gedämpften Schwingung gesprochen.\cite{v354}
     \caption{Schaltbild eines gedämpften Schwingkreises, bestehend aus einer Spule, einem Kondensator und einem ohmschen Widerstand\cite{gedaempfter_schwingkreis}}
     \label{fig:gedaempfter_schwingkreis}
 \end{figure}
-\subsection{Erzwungene Schwingungen}
-Wird dem Schwingkreis eine zeitabhängig schwingende Spannung angelegt, schwingt der Schwingkreis mit der Frequenz der Spannung. In Abhängigkeit des Widerstands, der Kapazität und der Induktivität gibt es eine Frequenz, bei der ein Maximum der Stromamplitude erreicht wird. Diese Frequenz wird Resonanzfrequenz genannt.\cite{v354}
-
-\subsection{Formeln}
-Für die letztliche Auswertung der folgenden Messungen werden verschiedene Formeln benötigt.
-Die Berechnung der Fehler geschieht über die Gaußsche Fehlerfortpflanzung.
+Der Verlauf der Stromstärke I(t) einer gedämpften Schwingung wird durch
 \begin{equation}
-    u = \sqrt{\sum_{i=1}^{N} \Bigl(\frac{\partial f}{\partial x_{i}}\cdot u_i\Bigr)^2}
-\end{equation}    
-Die Einhüllende der gedämpften Schwingung mit I(t) wird beschrieben durch\cite{v354}:
-\begin{equation}
-    \pm e^{-\frac{R}{2L}t}
-\end{equation}  
-Da U(t) und I(t) proportional zueinander sind, gilt dies auch für die Spannung.
+    I(t) = e^{-\frac{R}{2L}t}\cdot\left(B_1e^{2i\pi\overline{v}t}+B_2e^{-2i\pi\overline{v}t}\right)
+\end{equation}
+beschrieben. Hierbei wird die Abkürzung $2\pi\overline{v} = \sqrt{\frac{1}{LC}-\frac{R^2}{4L^2}}$ verwendet. In dieser Gleichung steht R für den ohmschen Widerstand, L für die Induktivität der Spule und C für die Kapazität des Kondensators. Aufgrund der Form dieser Funktion kommt es nun zu drei verschiedenen Fällen, je nachdem ob $\frac{1}{LC}$ größer oder kleiner als $\frac{R^2}{4L^2}$ ist.
 \newline
 \newline
-Um den Widerstand zu berechnen, bei dem der aperiodischer Grenzfall eintritt, wird folgende Formel verwendet\cite{v354}:
+\noindent
+\textbf{Schwingfall:} $\frac{1}{LC} > \frac{R^2}{4L^2}$\\
+\newline
+Bei dem Schwingfall kommt es zu einer harmonischen Schwingung mit einer exponentiell abklingenden Amplitude. Für diesen Fall nimmt die Stromstärke die Form
 \begin{equation}
-    \label{eq:aperiodisch}
-    {\frac{1}{LC}}= {\frac{R_{ap}^2}{4L^2}}
-    \end{equation}
-Umgestellt ergibt sich:
+    I(t) = A_0 e^{-\frac{R}{2L}t}\cdot \cos{(2\pi\overline{v}t+\eta)}
+\end{equation}
+an. Hierbei sind $A_0$ und $\eta$ reelle Konstanten. 
+\newline
+\noindent
+Die Abklingdauer $T_{ex}$ ist die Zeit, in der die Amplitude auf den e-ten Teil ihres Anfangswertes abnimmt. Sie wird beschrieben durch
+\begin{equation}
+    T_{ex} = \frac{2L}{R}
+\end{equation}
+Die einhüllende einer solchen Schwingung wird durch $\pm e^{-\frac{R}{2L}t}$ beschrieben. Aufgrund der Proportionalität zwischen U(t) und I(t), gilt dies auch für die Spannung.
+\newline
+\newline
+\noindent
+\textbf{Kriechfall:} $\frac{1}{LC} < \frac{R^2}{4L^2}$\\
+\newline
+Beim Kriechfall kommt es zu keiner Schwingung. Stattdessen nimmt die Stromstärke entweder direkt monoton ab oder erreicht zuvor eine Extremstelle. 
+\newline
+\newline
+\noindent
+\textbf{Aperiodischer Grenzfall:} $\frac{1}{LC} = \frac{R^2}{4L^2}$\\
+\newline
+Beim aperiodischen Grenzfall nimmt die Stromstärke am schnellesten ab, ohne dass es zu einer Schwingung kommt. Die Funktion der Stromstärke vereinfacht sich in diesem Fall zu
+\begin{equation}
+    I(t) = A\cdot e^{-\frac{R}{2L}t}
+\end{equation}
+Der Zusammenhang $\frac{1}{LC} = \frac{R^2}{4L^2}$, der zum aperiodischen Grenzfall führt wird umgestellt um den Widerstand
 \begin{equation}
     R_{ap} = 2 \cdot \sqrt{\frac{L}{C}}
 \end{equation}
+zu berechnen.
 
-\noindent
+\subsection{Erzwungene Schwingungen}
+Wird dem Schwingkreis eine zeitabhängig schwingende Spannung angelegt, schwingt der Schwingkreis mit der Frequenz der Spannung \cite{v354}.
 Für weitere Formeln wird $\omega$ in Abhängigkeit von der Frequenz f definiert:
 \begin{equation}
     \omega = 2 \pi f
 \end{equation}
-Um die Resonanzfrequenz zu berechnen, wird folgende Formel verwendet\cite{v354}:
-\begin{equation}
-    \omega_{res} = \sqrt{\frac{1}{LC} - \frac{R^2}{2L^2}}
-\end{equation}
-Eingesetzt in die Formel für $\omega$, umgestellt und unter bedenken, dass $\frac{R^2}{2L^2} << \frac{1}{LC}$ gilt\cite{v354}:
-\begin{equation}
-    f_{res} = \frac{1}{2 \pi \sqrt{L \cdot C}}
-\end{equation}
-Die Kondensatorspannung in Frequenzabhängigkeit wird beschrieben durch\cite{v354}:
-\begin{equation}
-    U_C(\omega) = \frac{U_0}{\sqrt{(1 - \omega^2 L C)^2 + (\omega R C)^2}}
-\end{equation}
-Mit der Formel für $\omega$ ergibt sich:
+Der Verlauf der Kondensatorspannung eines solchen Schwingkreises wird in Abhängigkeit von der Frequenz f, dem ohmschen Widerstand R, der Kapazität C und der Induktivität L als Funktion
 \begin{equation}
     U_C(f) = \frac{U_0}{\sqrt{(1 - (2 \pi f)^2 L C)^2 + (2 \pi f R C)^2}}
 \end{equation}
-Die Phasenverschiebung ergibt sich aus der Formel\cite{v354}:
+beschrieben. Die durch diese Funktion entstehende Kurve wird Resonanzkurve genannt wobei ihr Maximum und damit das Maximum der Kondensatorspannung bei der sogenannten Resonanzfrequenz
 \begin{equation}
-    \phi(\omega) = \arctan{\Bigl(\frac{-\omega R C}{1 - \omega^2 L C}\Bigr)}
+    f_{\textrm{res}} = \frac{1}{2\pi}\sqrt{\frac{1}{LC} - \frac{R^2}{2L^2}}
 \end{equation}
-Mit der Formel für $\omega$ ergibt sich:
+liegt. Dieses Maximum kann bei einer endlichen Resonanzfrequenz $f_{\textrm{res}}$ größer als $U_0$ sein. Gleichzeitig strebt die Spannung, bei einer gegen null beziehungsweise undendlich laufenden Resonanzfrequenz $f_{\textrm{res}}$, gegen $U_0$.
+\newline
+\newline
+\noindent
+Bei einer schwachen Dämpfung bei der $\frac{R^2}{2L^2} << \frac{1}{LC}$ gilt, nähert sich die Resonanzfrequenz
 \begin{equation}
-    \phi(f) = \arctan{\Bigl(\frac{-2 \pi f R C}{1 - (2 \pi f)^2 L C}\Bigr)}
+    f_{res} = \frac{1}{2 \pi \sqrt{L \cdot C}}
 \end{equation}
-Die Güte Q des Schwingkreises wird beschrieben durch\cite{v354}:
+an. Also der Frequenz der ungedämpften Schwingung $f_0$. Dadurch entsteht der Zusammenhang
 \begin{equation}
-     Q = \frac{1}{R} \cdot \sqrt{\frac{L}{C}}
-\end{equation}  
-Sie ist durch umstellen der Formel für die maximale Kondensatorspannung im Vergleich zur Erregerspannung gegeben\cite{v354}:
-\begin{equation}
-    U_{C,max} = \frac{1}{\omega_0 R C} \cdot U_0 = q \cdot U_0 
+    U_{\textrm{C,max}} = \frac{1}{2\pi f_0 R C} \cdot U_0 
 \end{equation}
-Umgestellt ergibt sich:
+zwischen der Maximalen Spannung $U_{\textrm{C,max}}$ und der Erregerspannung $U_0$. Der Faktor $\frac{1}{2\pi f_0 R C}$ dieses Zusammenhangs ist die sogenannte Güte 
 \begin{equation}
     q = \frac{U_{C,max}}{U_0}
 \end{equation}
-Weiterhin besteht das Verhältnis zwischen Güte und Breite der Resonanzkurve\cite{v354}:
-\begin{equation}
-    q = \frac{w_{0}}{w_+ - w_-}
-\end{equation}
-Mit der Formel für $\omega$ ergibt sich:
+des Schwingkreises. Weiterhin besteht das Verhältnis
 \begin{equation}
     q = \frac{f_{0}}{f_+ - f_-}
 \end{equation}
+zwischen Güte und Breite der Resonanzkurve. Hierbei sind $f_+$ und $f_-$ die Frequenzen bei denen die Kondensatorspannung den $\frac{1}{\sqrt{2}}$ Bruchteil seines Maximums erreicht.
+\newline
+\newline
+\noindent
+Letzlich gibt es einen Phasenunterschied zwischen der Erregerspannung $U_0$ und der Kondensatorspannung $U_{\textrm{C}}$. Die Phase der Kondensatorspannung
+\begin{equation}
+    \phi(f) = \arctan{\Bigl(\frac{-2 \pi f R C}{1 - (2 \pi f)^2 L C}\Bigr)}
+\end{equation}
+ist in Abhängigkeit der Frequenz f, des ohmschen Widerstands R, der Kapazität C und der Induktivität L.
+
+\subsection{Formel für die Fehlerrechnung}
+Für die letztliche Auswertung der folgenden Messungen wird die Gaußsche Fehlerfortpflanzung 
+\begin{equation}
+    u = \sqrt{\sum_{i=1}^{N} \Bigl(\frac{\partial f}{\partial x_{i}}\cdot u_i\Bigr)^2}
+\end{equation}    
+verwendet.
