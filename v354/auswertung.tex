@@ -103,13 +103,13 @@ Der Aperiodische Grenzfall trat beim ersten Versuch bei einem Widerstand von $R_
 Beim Zweiten Versuch trat der Aperiodische Grenzfall bei einem Widerstand von $R_{\text{exp2}} = 3160 \mathrm{\Omega}$ ein.
 \subsection{Frequenzabhängigkeit der Kondensatorspannung und Phase}
 Um die Frequenzabhängigkeit der Kondensatorspannung und der Phase zu bestimmen, 
-wurde die Spannung des Kondensators $U_C$ und die Spannung des Erregers $U_{Err}$ in Abhängigkeit der Frequenz $f$ gemessen, siehe Tabelle 2.
+wurde die Spannung des Kondensators $U_C$ und die Spannung des Erregers $U_{0}$ in Abhängigkeit der Frequenz $f$ gemessen, siehe Tabelle 2.
 \begin{table}[H]
     \centering
     \caption{Frequenzabhängigkeit der Kondensatorspannung und Phase}
     \begin{tblr}{c c c c}
     \toprule
-    Frequenz $f[kHz]$ & $U_C [V]$ & $U_{Err} [V]$ & Verschiebung$\Delta t[\mu s]$ \\
+    Frequenz $f[kHz]$ & $U_C [V]$ & $U_{0} [V]$ & Verschiebung$\Delta t[\mu s]$ \\
     \midrule
     10.0 & 1.05 & 0.8 & 0 \\
     20.0 & 1.25 & 0.8 & 0\\
@@ -147,18 +147,18 @@ Die Theoriewerte für die Resonanzfrequenz und die Güte des Schwingkreises lass
 Mit einer Ungenauigkeit von:
 \begin{gather}
     \Delta f_{\text{res, Theorie}} = \sqrt{(\frac{\partial f_{\text{res}}}{\partial L} \cdot \Delta L)^2 + (\frac{\partial f_{\text{res}}}{\partial C} \cdot \Delta C)^2} \\
-    \Delta f_{\text{res, Theorie}} = \sqrt{(-\frac{1}{4 \pi} \cdot \frac{1}{\sqrt{L^3 \cdot C}} \cdot \Delta L)^2 + (-\frac{1}{4 \pi} \cdot \frac{1}{\sqrt{L \cdot C^3}} \cdot \Delta C)^2}
+    \Delta f_{\text{res, Theorie}} = \sqrt{(-\frac{1}{4 \pi} \cdot \frac{1}{\sqrt{L^3 \cdot C}} \cdot \Delta L)^2 + (-\frac{1}{4 \pi} \cdot \frac{1}{\sqrt{L \cdot C^3}} \cdot \Delta C)^2}\\
     f_{\text{res, Theorie}} = 34,7 \pm 0,1 \mathrm{kHz}
 \end{gather}
 Und die Kondensatorspannung in abhängigkeit der Frequenz lässt sich über folgende Formel bestimmen:
 \begin{equation}
     U_C(f) = \frac{U_0}{\sqrt{(1 - (2 \pi f)^2 L C)^2 + (2 \pi f R C)^2}}
 \end{equation}
-Den Plot der Kondensatorspannung und der Phase in Abhängigkeit der Frequenz ist in Abbildung 4 dargestellt.
+Den Plot des Verhältisses der Kondensatorspannung zur Erregerspannung und der Phase in Abhängigkeit der Frequenz ist in Abbildung 4 und Abbildung 5 dargestellt.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{v354/Spannungsamplitude.pdf}
-    \caption{Kondensatorspannung in Abhängigkeit der Frequenz\cite{matplotlib,numpy}}
+    \caption{Verhältnis der Kondensatorspannung zur Erregerspannung in Abhängigkeit der Frequenz\cite{matplotlib,numpy}}
     \label{fig:amp}
 \end{figure}
 Die Phasenverschiebung lässt sich über folgende Formel bestimmen:
@@ -175,46 +175,67 @@ Die aus den Messwerten bestimmte Phasenverschiebung ist in abhängigkeit der Fre
 \subsection{Güte des Schwingkreises}
 Die Güte des Schwingkreises ist in der Theorie über folgende Formel definiert:
 \begin{equation}
-    Q = \frac{1}{R} \cdot \sqrt{\frac{L}{C}}
+    Q_{\text{Theorie}} = \frac{1}{R} \cdot \sqrt{\frac{L}{C}}
 \end{equation}
 Mit den Werten der Bauteile ergibt sich eine Güte von:
 \begin{equation}
-    Q = \frac{1}{509,5} \cdot \sqrt{\frac{10,11 \cdot 10^{-3}}{2,089 \cdot 10^{-6}}} = 4,35
+    Q_{\text{Theorie}} = \frac{1}{509,5\unit{\ohm}} \cdot \sqrt{\frac{10,11 \cdot 10^{-3}\unit{H}}{2,089 \cdot 10^{-9}\unit{F}}} = 4,35
 \end{equation}
 mit einer Ungenauigkeit von:
 \begin{gather}
-    \Delta Q = \sqrt{(\frac{\partial Q}{\partial R} \cdot \Delta R)^2 + (\frac{\partial Q}{\partial L} \cdot \Delta L)^2 + (\frac{\partial Q}{\partial C} \cdot \Delta C)^2}\\
-    \Delta Q = \sqrt{(-\frac{1}{R^2} \cdot \sqrt{\frac{L}{C}} \cdot \Delta R)^2 + (\frac{1}{2 R} \cdot \frac{1}{\sqrt{L C}} \cdot \Delta L)^2 + (-\frac{1}{2 R} \cdot \frac{L}{C^{\frac{3}{2}}} \cdot \Delta C)^2}
-\end{gather}
-Damit ergibt sich eine Güte von:
+    \Delta Q_{\text{Theorie}} = \sqrt{(\frac{\partial Q_{\text{Theorie}}}{\partial R} \cdot \Delta R)^2 + (\frac{\partial Q_{\text{Theorie}}}{\partial L} \cdot \Delta L)^2 + (\frac{\partial Q_{\text{Theorie}}}{\partial C} \cdot \Delta C)^2}\\
+    \Delta Q_{\text{Theorie}} = \sqrt{(-\frac{1}{R^2} \cdot \sqrt{\frac{L}{C}} \cdot \Delta R)^2 + (\frac{1}{2 R} \cdot \frac{1}{\sqrt{L C}} \cdot \Delta L)^2 + (-\frac{1}{2 R} \cdot \sqrt{\frac{L}{C^3}} \cdot \Delta C)^2}
+    \end{gather}
+    Durch Einsetzen der Werte ergibt sich eine Ungenauigkeit von:
+    \begin{equation}
+\Delta Q_{\text{Theorie}} = \sqrt{\begin{aligned}
+&\left(-\frac{1}{509{,}5^2\,\unit{\ohm^2}} \cdot \sqrt{\frac{10{,}11 \cdot 10^{-3}\,\unit{H}}{2{,}089 \cdot 10^{-9}\,\unit{F}}} \cdot 0{,}5\,\unit{\ohm}\right)^2 \\[6pt]
+&+ \left(\frac{1}{2 \cdot 509{,}5\,\unit{\ohm}} \cdot \frac{1}{\sqrt{10{,}11 \cdot 10^{-3}\,\unit{H} \cdot 2{,}089 \cdot 10^{-9}\,\unit{F}}} \cdot 0{,}03 \cdot 10^{-3}\,\unit{H}\right)^2 \\[6pt]
+&+ \left(-\frac{1}{2 \cdot 509{,}5\,\unit{\ohm}} \cdot \sqrt{\frac{10{,}11 \cdot 10^{-3}\,\unit{H}}{(2{,}089 \cdot 10^{-9}\,\unit{F})^3}} \cdot 0{,}006 \cdot 10^{-9}\,\unit{F}\right)^2
+\end{aligned}} \approx 0{,}01
+\end{equation}   
+    
+Damit ergibt sich eine Güte des Schwingkreises von:
 \begin{equation}
-    Q = 4,35 \pm 0,01
+    Q_{\text{Theorie}} = 4,35 \pm 0,01
 \end{equation}
 Es gibt drei verschiedene Möglichkeiten die Güte des Schwingkreises zu bestimmen.
-Der erste Weg ist die Güte über die Amplitude der Resonanzfrequenz zu bestimmen. Die Güte lässt sich über folgende Formel bestimmen:
+Der erste Weg ist die Güte über die Amplitude der Resonanzfrequenz zu bestimmen.Hierbei wurde der Größte Messwert der Kondensatorspannung bei der Resonanzfrequenz verwendet. Die Güte lässt sich über folgende Formel bestimmen:
 \begin{equation}
-    Q = \frac{U_C(f_{\text{res}})}{U_0} = 3,56
+    Q_{1} = \frac{U_C(f_{\text{res}})}{U_0} = 3,56
 \end{equation}
 Der zweite Weg ist die Güte über die Resonanzbreite zu bestimmen. Die Resonanzbreite lässt sich über die Frequenzen bestimmen, bei denen die Kondensatorspannung $U_C$ um den Faktor $\frac{1}{\sqrt{2}}$ kleiner ist als die Kondensatorspannung bei der Resonanzfrequenz.
-Diese Punkte sind ca bei 27,9 und 36,9 kHz. Die Resonanzbreite lässt sich über diese Formel bestimmen:
+Da diese Punkte nicht genau gemessen werden konnten, wurden die Frequenzen über eine lineare Interpolation bestimmt:
+Allgemein gilt für die lineare Interpolation:
 \begin{equation}
-    Q = \frac{f_{\text{res}}}{f_2 - f_1} = \frac{32,9}{36,9 - 27,9} = 3,66
+    f_1 = f_a + \frac{\frac{U_C(f_{\text{res}})}{\sqrt{2}} - U_C(f_{a})}{U_C(f_{b}) - U_C(f_a)} \cdot (f_b - f_a)
 \end{equation}
+Damit bekommen wir die Frequnezen:
+\begin{gather}
+    f_1 = 20+\frac{2{,}015-1{,}25}{2{,}05-1{,}25}\cdot(27{,}9-20) =27,56\\
+    f_2 = 36{,}9+\frac{2{,}015-2{,}10}{1{,}95-2{,}10}\cdot(37{,}4-36{,}9) = 37,18
+\end{gather}
+Damit lässt sich die Resonanzbreite über folgende Formel bestimmen:
+\begin{equation}
+    Q_{2} = \frac{f_{\text{res}}}{f_2 - f_1} = \frac{32,9}{37,18 - 27,56} \approx 3,42
+\end{equation}
+\noindent
 Der dritte Weg ist die Güte über die Phasenverschiebung zu bestimmen. Die Resonanzbreite lässt sich über die Frequenzen bestimmen, 
 bei denen die Phasenverschiebung 45 und 135 Grad beträgt. 
-Diese Punkte sind ca bei 29,4 und 36,4 kHz. Die Resonanzbreite lässt sich über folgende Formel bestimmen:
+Diese Punkte konnten ebenfalls nicht genau gemessen werden, diese wurden duch den Fit der Phasenverschiebung bestimmt.
+Dieser hat $f_1 = 29,94\unit{kHz}$ und $f_2 = 37,63\unit{kHz}$
 \begin{equation}
-    Q = \frac{f_{\text{res}}}{f_2 - f_1} = \frac{32,9}{36,4 - 29,4} = 4,70
+    Q_{3} = \frac{f_{\text{res}}}{f_2 - f_1} = \frac{32,9}{37,63 - 29,94} \approx 4,28
 \end{equation}
-
 \subsection{Diskussion}
 In den Versuch der Zeitabhängigkeit der Amplitude wurde ein Widerstand von $R_{\text{Fit}} = 130,39 \pm 2,08 \mathrm{\Omega}$ bestimmt.
-Der Wert liegt deutlich unter dem Wert des Widerstands $R_1 = 48,1 \pm 0,1 \mathrm{\Omega}$, der in den Versuchen verwendet wurde.
-Der Grund dafür ist, dass der Widerstand des Schwingkreises nicht nur aus dem Widerstand $R_1$ besteht, sondern auch aus dem Widerstand der Spule und dem Widerstand des Kondensators
-und der Leitungen. Es handelt sich beim Widerstand $R_{\text{Fit}}$ um den effektiven Widerstand des Schwingkreises, der aus allen Widerständen und Scheinwiderständen besteht, die im Schwingkreis vorhanden sind.
+Das entspricht einer Abweichung von $\frac{130,39-48,1}{48,1} = 171,1\%$
+Der Wert liegt deutlich über dem Wert des Widerstands $R_1 = 48,1 \pm 0,1 \mathrm{\Omega}$, der in den Versuchen verwendet wurde.
+Der Grund dafür ist, dass der Widerstand des Schwingkreises nicht nur aus dem Widerstand $R_1$ besteht, sondern das die Spule, der Kondensator und die Leitungen alle eine Widersatnd besitzen.
+ Es handelt sich beim Widerstand $R_{\text{Fit}}$ um den effektiven Widerstand des Schwingkreises, der aus allen Widerständen und Scheinwiderständen besteht, die im Schwingkreis vorhanden sind.
 
 \noindent
-In dem Versuch des Aperiodischen Grenzfalls wurde ein Widerstand von $R_{\text{exp1}} \approx 3200 \mathrm{\Omega}$ und $R_{\text{exp2}} \approx 3160 \mathrm{\Omega}$ bestimmt. 
+In dem Versuch des Aperiodischen Grenzfalls wurde ein Widerstand von $R_{\text{exp1}} = 3200 \mathrm{\Omega}$ und $R_{\text{exp2}} = 3160 \mathrm{\Omega}$ bestimmt. 
 Die Werte liegen deutlich unter dem Wert des Widerstands $R_{\text{Theorie}} = 4399,83 \pm 6,57 \mathrm{\Omega}$, der in der Theorie bestimmt wurde.
 Auch hier ist der Grund, dass der Widerstand des Schwingkreises nicht nur aus dem Widerstand $R_2$ besteht, sondern auch aus dem Widerstand der Spule und dem Widerstand des Kondensators
 und der Leitungen. Diese Widerstände sind in der Theorie nicht berücksichtigt worden.
@@ -226,15 +247,13 @@ Zum einen fällt auf, dass die gemessene Resonanzfrequnz bzw. der Hochpunkt der 
 bei meheren Messpunkten auf dem Hochpunkt liegt.
 Dann gibt es auch die Fehler der Messgeräte, die nicht berücksichtigt wurden.
 Und es gibt noch den Menschenlichen Fehler, der bei der Messung der Resonanzfrequenz aufgetreten kann.
+Es ist ebenfalls möglich, dass die Spannung falsch feinjustiert wurde, da alle Messungen der Kondensatorspanung unterhalb der Theoriekurve sind.
 
 \noindent
-In dem Versuch der Güte des Schwingkreises wurde eine Güte von $Q = 4,35 \pm 0,01$ bestimmt. Der Wert liegt deutlich über dem Wert 
-der Güte $Q = 3,56$ der über die Amplitude bestimmt wurde.
-Der Wert liegt deutlich über dem Wert der Güte $Q = 3,66$ der über die Resonanzbreite bestimmt wurde.
-Der Wert liegt deutlich unter dem Wert der Güte $Q = 4,70$ der über die Phasenverschiebung bestimmt wurde.
+In dem Versuch der Güte des Schwingkreises wurde eine Güte von $Q _{\text{theorie}}= 4,35 \pm 0,01$ bestimmt. Der Wert liegt über dem Wert 
+der Güte $Q_1 = 3,56$, $Q_2 = 3,42$ und $Q_3 =4,28$.
 Bei allen drei Methoden zur Bestimmung der Güte des Schwingkreises gibt es Fehlerquellen, die nicht berücksichtigt wurden.
 Beim Theorie Wert der Güte des Schwingkreises wurde der Widerstand des Schwingkreises nicht berücksichtigt, der aus dem Widerstand der Spule und dem Widerstand des Kondensators besteht und der Leitungen. Diese Widerstände sind in der Theorie nicht berücksichtigt worden.
 Bei allen drei Methoden wurde die Ungenauigkeit der Messgeräte nicht berücksichtigt.
 Bei allen drei Methoden wurde der Menschliche Fehler nicht berücksichtigt.
 Bei der Methode der Resonanzbreite und der Phasenverschiebung wurden ungefähre Messungen zur Bestimmung der Frequenz der Resonanzbreite durchgeführt, die zu einer Ungenauigkeit der Güte führen können.
-Dazu musste bei der Methode der Phasenverschiebung bestimmt werden, bei der auch die Ungenauigkeit der Verschiebung a nicht berücksichtigt wurde.
