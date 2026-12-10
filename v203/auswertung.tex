@@ -1,0 +1,251 @@
+\subsection{Verdampfungswärme unter 1 bar}
+Bei der ersten Messreihe wurden folgende Werte für den Druck und die Temperatur aufgenommen:
+
+\begin{longtable}{ccc}
+\caption{Messwerte der ersten Messreihe}
+\label{tab:messwerte} \\
+\toprule
+Nr. & Temperatur $T$ [$^\circ$C] & Druck $p$ [mbar] \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}%
+{{\tablename\ \thetable{} -- Fortsetzung}} \\
+\toprule
+Nr. & Temperatur $T$ [$^\circ$C] & Druck $p$ [mbar] \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{{Fortsetzung auf der nächsten Seite}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 22 & 37 \\
+2 & 23 & 37 \\
+3 & 24 & 41 \\
+1 & 22 & 37 \\
+2 & 23 & 37 \\
+3 & 24 & 41 \\
+4 & 25 & 44 \\
+5 & 26 & 47 \\
+6 & 27 & 49 \\
+7 & 28 & 53 \\
+8 & 29 & 57 \\
+9 & 30 & 59 \\
+10 & 31 & 62 \\
+11 & 32 & 66 \\
+12 & 33 & 69 \\
+13 & 34 & 73 \\
+14 & 35 & 76 \\
+15 & 36 & 78 \\
+16 & 37 & 80 \\
+17 & 38 & 85 \\
+18 & 39 & 87 \\
+19 & 40 & 90 \\
+20 & 41 & 93 \\
+21 & 42 & 97 \\
+22 & 43 & 101 \\
+23 & 44 & 104 \\
+24 & 45 & 108 \\
+25 & 46 & 111 \\
+26 & 47 & 116 \\
+27 & 48 & 120 \\
+28 & 49 & 126 \\
+29 & 50 & 131 \\
+30 & 51 & 138 \\
+31 & 52 & 146 \\
+32 & 53 & 152 \\
+33 & 54 & 157 \\
+34 & 55 & 164 \\
+35 & 56 & 171 \\
+36 & 57 & 179 \\
+37 & 58 & 186 \\
+38 & 59 & 192 \\
+39 & 60 & 200 \\
+40 & 61 & 210 \\
+41 & 62 & 218 \\
+42 & 63 & 228 \\
+43 & 64 & 236 \\
+44 & 65 & 249 \\
+45 & 66 & 262 \\
+46 & 67 & 272 \\
+47 & 68 & 286 \\
+48 & 69 & 299 \\
+49 & 70 & 313 \\
+50 & 71 & 325 \\
+51 & 72 & 334 \\
+52 & 73 & 354 \\
+53 & 74 & 367 \\
+54 & 75 & 392 \\
+55 & 76 & 402 \\
+56 & 77 & 417 \\
+57 & 78 & 434 \\
+58 & 79 & 454 \\
+59 & 80 & 476 \\
+60 & 81 & 492 \\
+61 & 82 & 514 \\
+62 & 83 & 532 \\
+63 & 84 & 549 \\
+64 & 85 & 571 \\
+65 & 86 & 590 \\
+66 & 87 & 611 \\
+67 & 88 & 629 \\
+68 & 89 & 651 \\
+69 & 90 & 666 \\
+70 & 91 & 687 \\
+71 & 92 & 707 \\
+72 & 93 & 736 \\
+73 & 94 & 757 \\
+74 & 95 & 778 \\
+75 & 96 & 811 \\
+76 & 97 & 827 \\
+77 & 98 & 849 \\
+78 & 99 & 854 \\
+79 & 100 & 862 \\
+\end{longtable}
+
+Die Temperaturen wurden mit $T/\si{K}=t/{}^\circ\si{C}+273{,}15$ umgerechnet.
+Aus den Messwerten wurde der Logarithmus des Drucks gegen der Kehrwert absolute Temperatur aufgetragen und eine lineare Regression durchgeführt.
+ Die Ausgleichsgerade ist in Abbildung \ref{fig:dampfdruckkurve} dargestellt.
+Die Ausgleichsgerade lautet:
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\textwidth]{v203/dampfdruckkurve_1bar.png}
+\caption{Logarithmus des Dampfdrucks gegen den Kehrwert der absoluten Temperatur.}
+\end{figure}
+Die Regressionsgerade hat die Form:
+\[\ln p = -\frac{L}{R}\cdot \frac{1}{T} + \ln p_0\]
+Für die Steigung der Regressionsgeraden ergibt sich:
+\[m=-\frac{L}{R}=(-4{,}51\cdot 10^3\ \pm 22,87)\ \si{K}\]
+Mit der universellen Gaskonstante $R=\SI{8.314462618}{J\,mol^{-1}\,K^{-1}}$ ergibt sich für die Verdampfungswärme:
+\[L=-m\cdot R=\SI{3.75e4}{J\,mol^{-1}}\]
+Die Ungenauigkeit der Verdampfungswärme wird über die Gaußsche Fehlerfortpflanzung berechnet:
+\[\sigma_L=\sqrt{\left(\frac{\partial L}{\partial m}\cdot \sigma_m\right)^2}\]
+mit $\sigma_m=22,87\ \si{K}$ ergibt sich:
+\[\sigma_L=\SI{1.90e2}{J\,mol^{-1}}\]
+Damit ergibt sich für die Verdampfungswärme:
+\begin{equation}
+L=(3.75\pm 0.19)\cdot 10^4 \si{J\,mol^{-1}}
+\end{equation}
+Die Verdampfungswärme $L$ kann in die äußere und innere Verdampfungswärme aufgeteilt werden. Die äußere Verdampfungswärme $L_a$ ist die Arbeit, die das Gas gegen den äußeren Druck verrichtet, um das Volumen $V_D$ des Dampfes zu vergrößern. Die innere Verdampfungswärme $L_i$ ist die Energie, die benötigt wird, um die Moleküle aus der Flüssigkeit in den Dampfzustand zu überführen. 
+Sie wird berechnet durch:
+\begin{equation}
+L_i=L-L_a
+\end{equation}
+Die äußere Verdampfungswärme $L_a$ wird berechnet durch:
+\begin{equation}
+L_a=p\cdot V_D=R\cdot T
+\end{equation}
+Mit der Temperatur $T=373\ \si{K}$ ergibt sich:
+\begin{equation}
+L_a=R\cdot T=\SI{3.10e3}{J\,mol^{-1}}
+\end{equation}
+Damit ergibt sich für die innere Verdampfungswärme:
+\begin{equation}
+L_i=L-L_a=(3.44\pm 0.19)\cdot 10^4 \si{J\,mol^{-1}}
+\end{equation}
+In elektronenvolt umgerechnet ergibt sich:
+\begin{equation}
+L_i=(0.36\pm 0.02)\ \si{eV}
+\end{equation}
+\subsection{Verdampfungswärme 1-15 bar}
+Da der Druck und die Temperatur in der zweiten Messreihe in einem Bereich von 1 bis 15 bar aufgenommen wurden, wurde die Verdampfungswärme über
+ die Clausius-Clapeyron-Gleichung berechnet:
+ \begin{equation}
+    L = \frac{dp}{dT}\cdot T\cdot (V_D-V_F)
+    \end{equation}
+Die folgenden Messwerte wurden aufgenommen:
+\begin{table}[H]
+\centering
+\caption{Messwerte der zweiten Messreihe}
+\label{tab:messwerte2}
+\begin{tabular}{c c}
+\toprule
+$p$ (bar abs.) & $T$ ($^\circ$C) \\
+\midrule
+1 \pm 0.25&113\pm 0.5\\
+2 \pm 0.25&126 \pm 0.5\\
+3 \pm 0.25&138 \pm 0.5\\
+4 \pm 0.25&146 \pm 0.5\\
+5 \pm 0.25&153 \pm 0.5\\
+6 \pm 0.25&158 \pm 0.5\\
+7 \pm 0.25&163 \pm 0.5\\
+8 \pm 0.25&168 \pm 0.5\\
+9 \pm 0.25&173 \pm 0.5\\
+10 \pm 0.25&177 \pm 0.5\\
+11 \pm 0.25&180 \pm 0.5\\
+12 \pm 0.25&184 \pm 0.5\\
+13 \pm 0.25&187 \pm 0.5\\
+14 \pm 0.25&189 \pm 0.5\\
+15 \pm 0.25&190 \pm 0.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Diese Messwerte werden durch eine Funktion der Form
+\begin{equation}
+p(T)=a\cdot T^3+b\cdot T^2+c\cdot T+d
+\end{equation}
+genähert. Die erhaltenen Parameter lauten:
+\begin{gather}
+a=(1.92\pm 0.62)\ \si{Pa\,K^{-3}}\\
+b=(-2.26 \cdot 10^{3} \pm 7.92 \cdot 10^{2})\ \si{Pa\,K^{-2}}\\
+c=(8.90 \cdot 10^{5}\pm 3.37 \cdot 10^{5})\ \si{Pa\,K^{-1}}\\
+d=(-1.18 \cdot 10^{8} \pm 4.77 \cdot 10^{7})\si{Pa}
+\end{gather}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{v203/dampfdruckkurve_15bar.png}
+\caption{Dampfdruckkurve von Wasser in Abhängigkeit der Temperatur.}
+\end{figure}
+Die Verdampfungswärme wird über die Clausius-Clapeyron-Gleichung berechnet. Dazu wird die Ableitung der Funktion $p(T)$ gebildet:
+\begin{equation}
+\frac{dp}{dT}=3a\cdot T^2+2b\cdot T+c
+\end{equation}
+Die Verdampfungswärme wird über die Clausius-Clapeyron-Gleichung berechnet:
+\begin{equation}
+L(T)=\frac{dp}{dT}\cdot T\cdot \Delta V
+\end{equation}
+Die Volumenänderung $\Delta V$ wird über die ideale Gasgleichung berechnet:
+\begin{equation}
+\Delta V=\frac{R\cdot T}{p}
+\end{equation}
+Damit ergibt sich für die Verdampfungswärme:
+\begin{equation}
+L(T)=\frac{dp}{dT}\cdot T\cdot \frac{R\cdot T}{p}=\frac{dp}{dT}\cdot \frac{R\cdot T^2}{p}
+\end{equation} 
+Da der Druck zu groß ist, um für die berechnung der Verdampfungswärme die ideale Gasgleichung zu verwenden, wird die Volumenänderung $\Delta V$ über die Van-der-Waals-Gleichung berechnet:
+\begin{equation}
+RT=p\cdot V + a\cdot \frac{1}{V}
+\end{equation}
+mit $a=0.9\ \si{Pa\,m^6\,mol^{-2}}$ 
+Nach Umstellen der Gleichung ergibt sich:
+\begin{equation}
+V=\frac{RT}{2p}\pm \sqrt{\left(\frac{RT}{2p}\right)^2-\frac{a}{p}}
+\end{equation}
+Für die Annahme, dass $V_D \gg V_F$ gilt,kann die Verdampfungswärme über die Gleichung
+\begin{equation}
+L(T)=\frac{dp}{dT}\cdot T\cdot V_D
+\end{equation}
+berechnet werden. Durch Einsetzen der Gleichung für $V_D$ ergibt sich:
+\begin{equation}
+L(T)=\frac{dp}{dT}\cdot T\cdot \left(\frac{RT}{2p}+\sqrt{\left(\frac{RT}{2p}\right)^2-\frac{a}{p}}\right)
+\end{equation}
+hierbei wird die positive Lösung der quadratischen Gleichung verwendet, da das Volumen positiv sein muss.
+Die Verdampfungswärme wird in Abhängigkeit der Temperatur der Messwerte in Abbildung \ref{fig:verdampfungswaerme} dargestellt.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{v203/verdampfungswaerme.png}
+\caption{Verdampfungswärme von Wasser in Abhängigkeit der Temperatur.}
+\label{fig:verdampfungswaerme}
+\end{figure}
+\subsection{Diskussion}
+Der Lieraturvergleich der Verdampfungswärme von Wasser liegt bei $L=(4.07\pm 0.1)\cdot 10^4\ \si{J\,mol^{-1}}$ \cite{verdampfungswaerme}. 
+Damit weicht die experimentell bestimmte Verdampfungswärme um $7,86\%$ von der Literatur ab:
+\begin{equation}
+\frac{L_{exp}-L_{lit}}{L_{lit}}\cdot 100\% = \frac{3.75\cdot 10^4-4.07\cdot 10^4}{4.07\cdot 10^4}\cdot 100\% = -7,86\%
+\end{equation}
+Die Abweichung kann durch die Messungenauigkeit der Temperatur und des Drucks erklärt werden, als durch die Vereinfachung der Annahme, dass die Verdampfungswärme konstant ist.
+Des weiterend war die Temperatur nur in einem bestimmten winkel messbar, was dazu geführt haben könnte, das nicht genau dann, wenn die um genau Temperatur 1°C gestiegen ist, die Messung aufegenommen wurde.
+Im zweiten Teil der Messung wurde die Verdampfungswärme über die Clausius-Clapeyron-Gleichung berechnet.
+Dabei wurde 1.eine Näherung der Dampfdruckkurve vom Temperatur in Abhängigkeit des Drucks durchgeführt und die Verdampfungswärme über die Clausius-Clapeyron-Gleichung berechnet.
+Diese wurde mit einer cubischen Funktion angenähert, da die Dampfdruckkurve nicht linear ist.

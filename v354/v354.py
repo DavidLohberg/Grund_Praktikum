@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import uncertainties.unumpy as unp
 from scipy.optimize import curve_fit
+from scipy.optimize import brentq
 def exp_func(x, a, b):
     return a * np.exp(b * x)
 R = 509.5   
@@ -45,7 +46,7 @@ plt.scatter(
         label="Messwerte",
     )
 plt.xlabel("f[kHz]", fontsize=12)
-plt.ylabel("UC/U0", fontsize=12)
+plt.ylabel(r'$U_C/U_0$', fontsize=12)
 plt.grid(True)
 plt.legend(loc = 'upper left')
 plt.savefig ("Spannungsamplitude.pdf")
@@ -133,9 +134,36 @@ plt.yticks(
     [r"$0$", r"$\frac{\pi}{4}$", r"$\frac{\pi}{2}$", r"$\frac{3\pi}{4}$", r"$\pi$"]
 )
 ax.set_xlabel("f [kHz]", fontsize=12)
-ax.set_ylabel("Phasenverschiebung [rad]", fontsize=12)
+ax.set_ylabel(r'$\phi(f)$ [rad]', fontsize=12)
 ax.grid(True)
 ax.legend()
 plt.savefig('Arctan2.pdf')
+#berechnunng der Resonanzbreite aus arctan2 fit
+# Fitparameter aus eurem bisherigen Fit
+R_fit, L_fit, C_fit = popt
+
+# Untere Grenzfrequenz: Phase = 45 Grad
+f1 = brentq(
+    lambda f: phi_theorie(f, R_fit, L_fit, C_fit) - np.pi/4,
+    20, 32.9
+)
+
+# Obere Grenzfrequenz: Phase = 135 Grad
+f2 = brentq(
+    lambda f: phi_theorie(f, R_fit, L_fit, C_fit) - 3*np.pi/4,
+    32.9, 50
+)
+
+# Resonanzbreite
+delta_f = f2 - f1
+
+# Güte berechnen
+f_res = 32.9
+Q = f_res / delta_f
+
+print("Untere Grenzfrequenz:", f1, "kHz")
+print("Obere Grenzfrequenz:", f2, "kHz")
+print("Resonanzbreite:", delta_f, "kHz")
+print("Güte:", Q)
 
 
