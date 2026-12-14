@@ -1,0 +1,167 @@
+\section{Auswertung}
+
+\subsection{Funktionsweise des Lock-In Verstärkers}
+Das Ausgangssignal, welches nach mischen des Sinussignals mit dem Referenzsignals entsteht, ist für die Phasenverschiebungen von 0°, 25°, 90°, 180° und 270° in den folgenden Abbildungen dargestellt.
+\begin{figure}
+    \begin{subfigure}{0.6\textwidth}
+        \centering
+        \includegraphics[width=0.75\textwidth]{v303/Phase_0.png}
+        \subcaption{Ausgangssignal bei einer Phasenverschiebung von 0°(eigene Aufnahme).}
+        \label{fig:phase_0}
+    \end{subfigure}
+    \begin{subfigure}{0.6\textwidth}
+        \centering
+        \includegraphics[width=0.75\textwidth]{v303/Phase_25.png}
+        \subcaption{Ausgangssignal bei einer Phasenverschiebung von 25°(eigene Aufnahme).}
+        \label{fig:phase_25}
+    \end{subfigure}
+    \begin{subfigure}{0.6\textwidth}
+        \centering
+        \includegraphics[width=0.75\textwidth]{v303/Phase_90.png}
+        \subcaption{Ausgangssignal bei einer Phasenverschiebung von 90°(eigene Aufnahme).}
+        \label{fig:phase_90}
+    \end{subfigure}
+    \begin{subfigure}{0.6\textwidth}
+        \centering
+        \includegraphics[width=0.75\textwidth]{v303/Phase_180.png}
+        \subcaption{Ausgangssignal bei einer Phasenverschiebung von 180°(eigene Aufnahme).}
+        \label{fig:phase_180}
+    \end{subfigure}
+    \begin{subfigure}{0.6\textwidth}
+        \centering
+        \includegraphics[width=0.75\textwidth]{v303/Phase_270.png}
+        \subcaption{Ausgangssignal bei einer Phasenverschiebung von 270°(eigene Aufnahme).}
+        \label{fig:phase_270}
+    \end{subfigure}
+    \caption{Aus sinusförmigen Signalen $U_{\textrm{sig}}$ und $U_{\textrm{ref}}$ mit gleicher Frequenz gemischtes Ausgangssignal bei unterschiedlicher Phasenverschiebung} 
+\end{figure}
+Die Messungen dieses Ausgangssignals $U_{textrm{clear}}$ und $U_{textrm{noise}}$, also ohne und mit Störsignal, nachdem es durch den Tiefpass läuft, sind in Abhängigkeit der Phasenverschiebung in \ref{tab:Mess_1} dargestellt. Um die gemessenen Werte mit der Theoriespannung
+\begin{equation}
+    U_{\textrm{out}} = \frac{2}{\pi}U_0cos(\phi)
+\end{equation}
+zu vergleichen, wird für jeden gemessenen Winkel auch der Theoriewert berechnet, wobei hier $U_0 = 8 (\pm 0.25)V$ gilt.
+Es wird beispielhaft eine Rechnung für einen Winkel $\phi$ von 0° durchgeführt und alle Werte in \ref{tab:Mess_1} eingetragen.
+\begin{equation}
+    U_{\textrm{theorie}} = \frac{2}{\pi}\cdot 8mV\cdot cos(0°) = 5.09 V
+\end{equation}
+Um den Fehler zu Berechnen wird die Gaußsche Fehlerfortpflanzung verwendet. Für diesen wird der Fehler des Winkels $\phi$ von Gradmaß in Bogenmaß umgerechnet.
+\begin{equation}
+    u = \sqrt{(-\frac{2}{\pi}U_0sin(\phi)\cdot 0.087)^2+(\frac{2}{\pi}cos(\phi)\cdot 0.25mV)^2} = 0.159V
+\end{equation}
+\begin{table}[H]
+    \centering
+    \caption{}
+    \label{tab:Mess_1}
+    \begin{tabular}{c c c c}
+        \toprule
+        $\phi$ ($\circ$) & $U_{\textrm{clear}}$ (V) & $U_{\textrm{noise}}$ (V) & $U_{\textrm{theorie}}$ (V)\\
+        \midrule
+        0 \pm 5 & 7.5 \pm 0.25 & 7.5 \pm 0.25 & 5.09 \pm 0.159\\
+        30 \pm 5& 7.25 \pm 0.25 & 7.25 \pm 0.25 & 4.41 \pm 0.261\\
+        60 \pm 5& 5.5 \pm 0.25 & 5.5 \pm 0.25 & 2.55 \pm 0.392\\
+        90 \pm 5& 1.0 \pm 0.25 & 0.9 \pm 0.25 & 0 \pm 0.443\\
+        120 \pm 5& -1.3 \pm 0.25& -1.3 \pm 0.25 & -2.55 \pm 0.392\\
+        150 \pm 5& -4.5 \pm 0.25& -4.5 \pm 0.25 & -4.41 \pm 0.261\\
+        180 \pm 5& -6.5 \pm 0.25& -6.5 \pm 0.25 & -5.09 \pm 0.159\\
+        210 \pm 5& -6.0 \pm 0.25& -6.0 \pm 0.25 & -4.41 \pm 0.261\\
+        240 \pm 5& -4.1 \pm 0.25& -4.1 \pm 0.25 & -2.55 \pm 0.392\\
+        270 \pm 5& 0.5 \pm 0.25& 0.5 \pm 0.25 & 0 \pm 0.443\\
+        300 \pm 5& 2.5 \pm 0.25& 2.5 \pm 0.25 & 2.55 \pm 0.392\\
+        330 \pm 5& 5.75 \pm 0.25& 5.75 \pm 0.25 & 4.41 \pm 0.261\\
+        360 \pm 5 & 7.5 \pm 0.25& 7.5 \pm 0.25 & 5.09 \pm 0.159\\
+        \bottomrule
+    \end{tabular}
+\end{table}
+Mit den Ergebnissen der beiden Messungen wird jeweils ein Fit der Form $a + b\cdot cos(\phi)$ durchgeführt.
+\begin{figure}[H]
+    \begin{subfigure}{1\textwidth}
+        \centering
+        \includegraphics[width=0.5\textwidth]{v303/Cosinusfit_1.pdf}
+        \subcaption{Cosinusfitfunktion ohne Störung \cite{matplotlib,numpy,scipy}}
+        \label{fig:cosinus_1}
+    \end{subfigure}
+    \begin{subfigure}{1\textwidth}
+        \centering
+        \includegraphics[width=0.5\textwidth]{v303/Cosinusfit_2.pdf}
+        \subcaption{Cosinusfitfunktion mit Störung \cite{matplotlib,numpy,scipy}}
+        \label{fig:cosinus_2}
+    \end{subfigure}
+    \caption{Cosinusfit der Spannung in Abhängigkeit zur Phase}
+\end{figure}
+\noindent
+Der Fit \ref{fig:cosinus_1} für $U_{\textrm{clear}}$ ergibt die Fitparameter
+\newline
+$a_1 = 0.557 (\pm 0.293)V$ 
+\newline
+$b_1 = 6.856 (\pm 0.399)V$
+\newline
+\newline
+\noindent
+Wobei der Fit \ref{fig:cosinus_2} für $U_{\textrm{noise}}$ folgende Parameter liefert.
+$a_2 = 0.549 (\pm 0.292)V$
+\newline
+$b_2 = 6.857 (\pm 0.398)V$
+
+\subsection{Abstand und Intensität der Photodetektorschaltung}
+Die Messergebnisse der Lichtintensität der LED in Abhängigkeit vom Abstand zwischen LED und Photodiode ist in \ref{tab:Mess_2} dargestellt.
+\begin{table}[H]
+    \centering
+    \caption{}
+    \label{tab:Mess_2}
+    \begin{tabular}{c c}
+        \toprule
+        r (cm) & $U_{textrm{out}}$ (V) \\
+        \midrule
+        5 \pm 0.5 & 7.0 \pm 0.25 \\
+        6 \pm 0.5 & 7.5 \pm 0.25 \\
+        7 \pm 0.5 & 7.5 \pm 0.25 \\
+        8 \pm 0.5 & 8.0 \pm 0.25 \\
+        9 \pm 0.5 & 8.0 \pm 0.25 \\
+        10 \pm 0.5 & 8.5 \pm 0.25 \\
+        11 \pm 0.5 & 8.25 \pm 0.25 \\
+        12 \pm 0.5 & 8.25 \pm 0.25 \\
+        13 \pm 0.5 & 8.0 \pm 0.25 \\
+        14 \pm 0.5 & 8.0 \pm 0.25 \\
+        15 \pm 0.5 & 7.75 \pm 0.25 \\
+        16 \pm 0.5 & 7.5 \pm 0.25 \\
+        17 \pm 0.5 & 7.0 \pm 0.25 \\
+        18 \pm 0.5 & 6.5 \pm 0.25 \\
+        19 \pm 0.5 & 6.0 \pm 0.25 \\
+        20 \pm 0.5 & 6.0 \pm 0.25 \\
+        30 \pm 0.5 & 2.5 \pm 0.25 \\
+        40 \pm 0.5 & 1.5 \pm 0.25 \\
+        50 \pm 0.5 & 1.0 \pm 0.25 \\
+        60 \pm 0.5 & 0.5 \pm 0.25 \\
+        70 \pm 0.5 & 0.5 \pm 0.25 \\
+        80 \pm 0.5 & 0.5 \pm 0.25 \\
+        90 \pm 0.5 & 0.4 \pm 0.25 \\
+        100 \pm 0.5 & 0.25 \pm 0.25 \\
+        110 \pm 0.5 & 0.15 \pm 0.25 \\
+        120 \pm 0.5 & 0.1 \pm 0.25 \\
+        130 \pm 0.5 & 0.0 \pm 0.25 \\
+        140 \pm 0.5 & 0.0 \pm 0.25 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+Um ein Verhältnis zwischen gemessener Intensität und Abstand der Dioden zu finden, wird ein Fit erstellt. Hierbei wird eine Form $a\cdot r^n +b$ verwendet. Es sind für diesen Fit die ersten fünf Messwerte ausgeschlossen.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{v303/Intensitaet.pdf}
+    \caption{Verlauf der erfassten Intensität $U_{\textrm{out}}$ in Abhängigkeit vom Abstand r \cite{matplotlib,numpy,scipy}}
+    \label{fig:Intensitaet}
+\end{figure}
+\noindent
+Der Fit liefert folgende Parameter
+$a = 48.223 (\pm 11.600) Vcm^{-n}$ 
+\newline
+$b = -3.514 (\pm 1.721)V$
+\newline
+$n = -0.563 (\pm 0.148)$
+\newline
+\noindent
+Wird die daraus entstehende Fitfunktion gleich null gesetzt und nach der Distanz $r$ umgestellt, ergibt der Fit eine Maximaldistanz
+\begin{equation}
+    r_{textrm{max}} = 104.795 (\pm 163.531) cm
+\end{equation}
+bei der das Licht der Photodiode noch nachgewiesen werden kann.
+\section{Diskussion}
