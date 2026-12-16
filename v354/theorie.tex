@@ -28,9 +28,9 @@ Bei dem Schwingfall kommt es zu einer harmonischen Schwingung mit einer exponent
 an. Hierbei sind $A_0$ und $\eta$ reelle Konstanten. 
 \newline
 \noindent
-Die Abklingdauer $T_{ex}$ ist die Zeit, in der die Amplitude auf den e-ten Teil ihres Anfangswertes abnimmt. Sie wird beschrieben durch
+Die Abklingdauer $\tau$ ist die Zeit, in der die Amplitude auf den e-ten Teil ihres Anfangswertes abnimmt. Sie wird beschrieben durch
 \begin{equation}
-    T_{ex} = \frac{2L}{R}
+    \tau = \frac{2L}{R} \label{tau}
 \end{equation}
 Die einhüllende einer solchen Schwingung wird durch $\pm e^{-\frac{R}{2L}t}$ beschrieben. Aufgrund der Proportionalität zwischen U(t) und I(t), gilt dies auch für die Spannung.
 \newline
@@ -46,11 +46,11 @@ Beim Kriechfall kommt es zu keiner Schwingung. Stattdessen nimmt die Stromstärk
 \newline
 Beim aperiodischen Grenzfall nimmt die Stromstärke am schnellesten ab, ohne dass es zu einer Schwingung kommt. Die Funktion der Stromstärke vereinfacht sich in diesem Fall zu
 \begin{equation}
-    I(t) = A\cdot e^{-\frac{R}{2L}t}
+    I(t) = A\cdot e^{-\frac{R}{2L}t}\label{expI}
 \end{equation}
 Der Zusammenhang $\frac{1}{LC} = \frac{R^2}{4L^2}$, der zum aperiodischen Grenzfall führt wird umgestellt um den Widerstand
 \begin{equation}
-    R_{ap} = 2 \cdot \sqrt{\frac{L}{C}}
+    R_{ap} = 2 \cdot \sqrt{\frac{L}{C}} \label{Rap}
 \end{equation}
 zu berechnen.
 
@@ -58,15 +58,15 @@ zu berechnen.
 Wird dem Schwingkreis eine zeitabhängig schwingende Spannung angelegt, schwingt der Schwingkreis mit der Frequenz der Spannung \cite{v354}.
 Für weitere Formeln wird $\omega$ in Abhängigkeit von der Frequenz f definiert:
 \begin{equation}
-    \omega = 2 \pi f
+    \omega = 2 \pi f \nonumber
 \end{equation}
 Der Verlauf der Kondensatorspannung eines solchen Schwingkreises wird in Abhängigkeit von der Frequenz f, dem ohmschen Widerstand R, der Kapazität C und der Induktivität L als Funktion
 \begin{equation}
-    U_C(f) = \frac{U_0}{\sqrt{(1 - (2 \pi f)^2 L C)^2 + (2 \pi f R C)^2}}
+    U_C(f) = \frac{U_0}{\sqrt{(1 - (2 \pi f)^2 L C)^2 + (2 \pi f R C)^2}}\label{UC}
 \end{equation}
 beschrieben. Die durch diese Funktion entstehende Kurve wird Resonanzkurve genannt wobei ihr Maximum und damit das Maximum der Kondensatorspannung bei der sogenannten Resonanzfrequenz
 \begin{equation}
-    f_{\textrm{res}} = \frac{1}{2\pi}\sqrt{\frac{1}{LC} - \frac{R^2}{2L^2}}
+    f_{\textrm{res}} = \frac{1}{2\pi}\sqrt{\frac{1}{LC} - \frac{R^2}{2L^2}}\nonumber
 \end{equation}
 liegt. Dieses Maximum kann bei einer endlichen Resonanzfrequenz $f_{\textrm{res}}$ größer als $U_0$ sein. Gleichzeitig strebt die Spannung, bei einer gegen null beziehungsweise undendlich laufenden Resonanzfrequenz $f_{\textrm{res}}$, gegen $U_0$.
 \newline
@@ -78,7 +78,7 @@ Bei einer schwachen Dämpfung bei der $\frac{R^2}{2L^2} << \frac{1}{LC}$ gilt, n
 \end{equation}
 an. Also der Frequenz der ungedämpften Schwingung $f_0$. Dadurch entsteht der Zusammenhang
 \begin{equation}
-    U_{\textrm{C,max}} = \frac{1}{2\pi f_0 R C} \cdot U_0 
+    U_{\textrm{C,max}} = \frac{1}{2\pi f_0 R C} \cdot U_0 \nonumber
 \end{equation}
 zwischen der Maximalen Spannung $U_{\textrm{C,max}}$ und der Erregerspannung $U_0$. Der Faktor $\frac{1}{2\pi f_0 R C}$ dieses Zusammenhangs ist die sogenannte Güte 
 \begin{equation}
@@ -94,13 +94,13 @@ zwischen Güte und Breite der Resonanzkurve. Hierbei sind $f_+$ und $f_-$ die Fr
 \noindent
 Letzlich gibt es einen Phasenunterschied zwischen der Erregerspannung $U_0$ und der Kondensatorspannung $U_{\textrm{C}}$. Die Phase der Kondensatorspannung
 \begin{equation}
-    \phi(f) = \arctan{\Bigl(\frac{-2 \pi f R C}{1 - (2 \pi f)^2 L C}\Bigr)}
+    \phi(f) = \arctan{\Bigl(\frac{-2 \pi f R C}{1 - (2 \pi f)^2 L C}\Bigr)}\label{phi}
 \end{equation}
 ist in Abhängigkeit der Frequenz f, des ohmschen Widerstands R, der Kapazität C und der Induktivität L.
 
 \subsection{Formel für die Fehlerrechnung}
 Für die letztliche Auswertung der folgenden Messungen wird die Gaußsche Fehlerfortpflanzung 
 \begin{equation}
-    u = \sqrt{\sum_{i=1}^{N} \Bigl(\frac{\partial f}{\partial x_{i}}\cdot u_i\Bigr)^2}
+    u = \sqrt{\sum_{i=1}^{N} \Bigl(\frac{\partial f}{\partial x_{i}}\cdot u_i\Bigr)^2}\label{fehler}
 \end{equation}    
 verwendet.

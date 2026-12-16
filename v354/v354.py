@@ -138,26 +138,17 @@ ax.set_ylabel(r'$\phi(f)$ [rad]', fontsize=12)
 ax.grid(True)
 ax.legend()
 plt.savefig('Arctan2.pdf')
-#berechnunng der Resonanzbreite aus arctan2 fit
-# Fitparameter aus eurem bisherigen Fit
-R_fit, L_fit, C_fit = popt
 
-# Untere Grenzfrequenz: Phase = 45 Grad
+R_fit, L_fit, C_fit = popt
 f1 = brentq(
     lambda f: phi_theorie(f, R_fit, L_fit, C_fit) - np.pi/4,
     20, 32.9
 )
-
-# Obere Grenzfrequenz: Phase = 135 Grad
 f2 = brentq(
     lambda f: phi_theorie(f, R_fit, L_fit, C_fit) - 3*np.pi/4,
     32.9, 50
 )
-
-# Resonanzbreite
 delta_f = f2 - f1
-
-# Güte berechnen
 f_res = 32.9
 Q = f_res / delta_f
 

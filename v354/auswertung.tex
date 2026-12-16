@@ -48,40 +48,40 @@ Die Messwerte und der Fit sind in Abbildung 3 dargestellt.
 \end{figure}
 \noindent
 Der Fit wurde in der Form $f(x) = a \cdot e^{b \cdot x}$ durchgeführt, wobei $a$ und $b$ die Fitparameter sind.
-Aus dem Fit wurde der Wiederstand R bestimmt(\ref{fig:exp_abfall}). Der Fit ergab die Werte $a = (0.64 \pm 0.01)\unit{V}$ und $b = (-6449.56 \pm 102,52) \mathrm{Hz}$. Daraus ergibt sich ein Widerstand von:
+Aus dem Fit wird der Wiederstand R bestimmt(\ref{fig:exp_abfall}). Der Fit ergab die Werte $a = (0.64 \pm 0.01)\unit{V}$ und $b = (-6449.56 \pm 102,52) \mathrm{Hz}$. Daraus ergibt sich ein Widerstand von:
 \begin{equation}
-    R_{\text{Fit}} = 2 \cdot L \cdot b \cdot (-1) = 130,39 \mathrm{\Omega}
+    R_{\text{Fit}} = 2 \cdot L \cdot b \cdot (-1) = 130,39 \mathrm{\Omega}\nonumber
 \end{equation}
-Die Ungenauigkeit des Widerstands wurde über die Fehlerfortpflanzung bestimmt. Die Fehlerfortpflanzung ergibt sich aus der Formel:
+Die Ungenauigkeit des Widerstands wurde über die Fehlerfortpflanzung\ref{fehler} bestimmt. Die Fehlerfortpflanzung ergibt sich hier aus der Formel:
 \begin{equation}
-    \Delta R = \sqrt{\left(\frac{\partial R}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial R}{\partial b} \cdot \Delta b\right)^2}
+    \Delta R = \sqrt{\left(\frac{\partial R}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial R}{\partial b} \cdot \Delta b\right)^2}\nonumber
 \end{equation}
 Damit ergibt sich eine folgende Ungenauigkeit des Widerstands:
 \begin{gather}
-    \Delta R = 2 \cdot \sqrt{(b \cdot \Delta L)^2 + (L \cdot \Delta b)^2} = 2 \\
-    \sqrt{(6449,56[\unit{Hz}] \cdot 0,03[\unit{mH}])^2 +(10,11[\unit{mH}] \cdot 102,52[\unit{Hz}])^2} = 2,08 \mathrm{\Omega}\\
+    \Delta R = 2 \cdot \sqrt{(b \cdot \Delta L)^2 + (L \cdot \Delta b)^2} = 2 \nonumber \\
+    \sqrt{(6449,56[\unit{Hz}] \cdot 0,03[\unit{mH}])^2 +(10,11[\unit{mH}] \cdot 102,52[\unit{Hz}])^2} = 2,08 \mathrm{\Omega} \nonumber\\
     R_{\text{Fit}} = 130,39 \pm 2,08 \mathrm{\Omega}
 \end{gather}
-Die Abklingdauer $\tau$ lässt sich über die Formel $\tau = \frac{2L}{R}$ bestimmen. Damit ergibt sich eine Abklingdauer von:
+Die Abklingdauer $\tau$ lässt sich über die Formel (\ref{tau}) bestimmen. Damit ergibt sich eine Abklingdauer von:
 \begin{equation}
-    \tau = \frac{2L}{R} = \frac{2 \cdot 10,11[\unit{mH}]}{130,39[\unit{\Omega}]} = 0,155 \mathrm{ms}
+    \tau = \frac{2L}{R} = \frac{2 \cdot 10,11[\unit{mH}]}{130,39[\unit{\Omega}]} = 0,155 \mathrm{ms}\nonumber
 \end{equation}
 mit einer Ungenauigkeit von:
 \begin{gather}
-    \Delta \tau = \sqrt{\left(\frac{\partial \tau}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial \tau}{\partial R} \cdot \Delta R\right)^2} \\
-    \Delta \tau = \sqrt{\left(\frac{2}{130,39[\unit{\Omega}]} \cdot 0,03[\unit{mH}]\right)^2 + \left(-\frac{2 \cdot 10,11[\unit{mH}]}{130,39^2[\unit{\Omega^2}]} \cdot 2,08[\unit{\Omega}]\right)^2} = 0,003 \mathrm{ms}
+    \Delta \tau = \sqrt{\left(\frac{\partial \tau}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial \tau}{\partial R} \cdot \Delta R\right)^2} \nonumber\\
+    \Delta \tau = \sqrt{\left(\frac{2}{130,39[\unit{\Omega}]} \cdot 0,03[\unit{mH}]\right)^2 + \left(-\frac{2 \cdot 10,11[\unit{mH}]}{130,39^2[\unit{\Omega^2}]} \cdot 2,08[\unit{\Omega}]\right)^2} = 0,003 \mathrm{ms} \nonumber
 \end{gather}
 Damit ergibt sich eine Abklingdauer von:$ \tau = (0,155 \pm 0,003) \mathrm{ms}$
 
 \subsection{Aperiodischer Grenzfall}
-Der Widerstand, der für den Aperiodischen Grenzfall benötigt wird, lässt sich mit \ref{eq:aperiodisch} den bestimmen:
+Der Widerstand, der für den Aperiodischen Grenzfall benötigt wird, lässt sich mit \ref{Rap} den bestimmen:
 \begin{equation}
-    R_{\text{Theorie}} = 2 \cdot \sqrt{\frac{10,11 \cdot 10^{-3}\unit{H}}{2,089 \cdot 10^{-9}\unit{F}}} =4399,83 \mathrm{\Omega}
+    R_{\text{Theorie}} = 2 \cdot \sqrt{\frac{10,11 \cdot 10^{-3}\unit{H}}{2,089 \cdot 10^{-9}\unit{F}}} =4399,83 \mathrm{\Omega}\nonumber
 \end{equation}
 mit einer Ungenauigkeit von:
 \begin{gather}
-    \Delta R = \sqrt{\left(\frac{\partial R}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial R}{\partial C} \cdot \Delta C\right)^2} \\
-    \Delta R = 2 \cdot \sqrt{\left(\frac{1}{2} \cdot \frac{1}{\sqrt{L \cdot C}} \cdot \Delta L\right)^2 + \left(-\frac{1}{2} \cdot \sqrt{\frac{L}{C^3}} \cdot \Delta C\right)^2}
+    \Delta R = \sqrt{\left(\frac{\partial R}{\partial L} \cdot \Delta L\right)^2 + \left(\frac{\partial R}{\partial C} \cdot \Delta C\right)^2} \nonumber\\
+    \Delta R = 2 \cdot \sqrt{\left(\frac{1}{2} \cdot \frac{1}{\sqrt{L \cdot C}} \cdot \Delta L\right)^2 + \left(-\frac{1}{2} \cdot \sqrt{\frac{L}{C^3}} \cdot \Delta C\right)^2}\nonumber
 \end{gather}
 \begin{equation}
 \begin{split}
@@ -89,7 +89,7 @@ mit einer Ungenauigkeit von:
 &\left(\frac{1}{2} \cdot \frac{1}{\sqrt{10{,}11 \cdot 10^{-3}\,\unit{H} \cdot 2{,}089 \cdot 10^{-9}\,\unit{F}}} \cdot 0{,}03\cdot 10^{-3}\,\unit{H}\right)^{2} \\
 &+ \left(-\frac{1}{2} \cdot \sqrt{\frac{10{,}11 \cdot 10^{-3}\,\unit{H}}{(2{,}089 \cdot 10^{-9}\,\unit{F})^{3}}} \cdot 0{,}006\cdot 10^{-9}\,\unit{F}\right)^{2}
 \end{aligned}}
-\approx 9,08 \mathrm{\Omega}
+\approx 9,08 \mathrm{\Omega}\nonumber
 \end{split}
 \end{equation}
 Damit ergibt sich ein theoretischer Widerstand für den Aperiodischen Grenzfall von:
@@ -142,18 +142,15 @@ wurde die Spannung des Kondensators $U_C$ und die Spannung des Erregers $U_{0}$ 
 Gemessen wurde eine Resonanzfrequenz von $f_{\text{res}} = 32,9 \mathrm{kHz}$.
 Die Theoriewerte für die Resonanzfrequenz und die Güte des Schwingkreises lassen sich über folgende Formeln bestimmen:
 \begin{equation}
-    f_{\text{res, Theorie}} = \frac{1}{2 \pi \sqrt{L \cdot C}} = 34,7 \mathrm{kHz}
+    f_{\text{res, Theorie}} = \frac{1}{2 \pi \sqrt{L \cdot C}} = 34,7 \mathrm{kHz}\nonumber
 \end{equation}
 Mit einer Ungenauigkeit von:
 \begin{gather}
-    \Delta f_{\text{res, Theorie}} = \sqrt{(\frac{\partial f_{\text{res}}}{\partial L} \cdot \Delta L)^2 + (\frac{\partial f_{\text{res}}}{\partial C} \cdot \Delta C)^2} \\
-    \Delta f_{\text{res, Theorie}} = \sqrt{(-\frac{1}{4 \pi} \cdot \frac{1}{\sqrt{L^3 \cdot C}} \cdot \Delta L)^2 + (-\frac{1}{4 \pi} \cdot \frac{1}{\sqrt{L \cdot C^3}} \cdot \Delta C)^2}\\
+    \Delta f_{\text{res, Theorie}} = \sqrt{(\frac{\partial f_{\text{res}}}{\partial L} \cdot \Delta L)^2 + (\frac{\partial f_{\text{res}}}{\partial C} \cdot \Delta C)^2} \nonumber \\
+    \Delta f_{\text{res, Theorie}} = \sqrt{(-\frac{1}{4 \pi} \cdot \frac{1}{\sqrt{L^3 \cdot C}} \cdot \Delta L)^2 + (-\frac{1}{4 \pi} \cdot \frac{1}{\sqrt{L \cdot C^3}} \cdot \Delta C)^2}\nonumber\\
     f_{\text{res, Theorie}} = 34,7 \pm 0,1 \mathrm{kHz}
 \end{gather}
-Und die Kondensatorspannung in abhängigkeit der Frequenz lässt sich über folgende Formel bestimmen:
-\begin{equation}
-    U_C(f) = \frac{U_0}{\sqrt{(1 - (2 \pi f)^2 L C)^2 + (2 \pi f R C)^2}}
-\end{equation}
+Und die Kondensatorspannung in abhängigkeit der Frequenz lässt sich über Formel \ref{UC}
 Den Plot des Verhältisses der Kondensatorspannung zur Erregerspannung und der Phase in Abhängigkeit der Frequenz ist in Abbildung 4 und Abbildung 5 dargestellt.
 \begin{figure}[H]
     \centering
@@ -161,10 +158,7 @@ Den Plot des Verhältisses der Kondensatorspannung zur Erregerspannung und der P
     \caption{Verhältnis der Kondensatorspannung zur Erregerspannung in Abhängigkeit der Frequenz\cite{matplotlib,numpy}}
     \label{fig:amp}
 \end{figure}
-Die Phasenverschiebung lässt sich über folgende Formel bestimmen:
-\begin{equation}
-    \phi(f) = \arctan{\Bigl(\frac{-2 \pi f R C}{1 - (2 \pi f)^2 L C}\Bigr)}
-\end{equation}
+Die Phasenverschiebung lässt sich über die Formel \ref{phi}bestimmen:
 Die aus den Messwerten bestimmte Phasenverschiebung ist in abhängigkeit der Frequenz in Abbildung 5 dargestellt.
 \begin{figure}[H]
     \centering
@@ -179,12 +173,12 @@ Die Güte des Schwingkreises ist in der Theorie über folgende Formel definiert:
 \end{equation}
 Mit den Werten der Bauteile ergibt sich eine Güte von:
 \begin{equation}
-    Q_{\text{Theorie}} = \frac{1}{509,5\unit{\ohm}} \cdot \sqrt{\frac{10,11 \cdot 10^{-3}\unit{H}}{2,089 \cdot 10^{-9}\unit{F}}} = 4,35
+    Q_{\text{Theorie}} = \frac{1}{509,5\unit{\ohm}} \cdot \sqrt{\frac{10,11 \cdot 10^{-3}\unit{H}}{2,089 \cdot 10^{-9}\unit{F}}} = 4,35\nonumber
 \end{equation}
 mit einer Ungenauigkeit von:
 \begin{gather}
-    \Delta Q_{\text{Theorie}} = \sqrt{(\frac{\partial Q_{\text{Theorie}}}{\partial R} \cdot \Delta R)^2 + (\frac{\partial Q_{\text{Theorie}}}{\partial L} \cdot \Delta L)^2 + (\frac{\partial Q_{\text{Theorie}}}{\partial C} \cdot \Delta C)^2}\\
-    \Delta Q_{\text{Theorie}} = \sqrt{(-\frac{1}{R^2} \cdot \sqrt{\frac{L}{C}} \cdot \Delta R)^2 + (\frac{1}{2 R} \cdot \frac{1}{\sqrt{L C}} \cdot \Delta L)^2 + (-\frac{1}{2 R} \cdot \sqrt{\frac{L}{C^3}} \cdot \Delta C)^2}
+    \Delta Q_{\text{Theorie}} = \sqrt{(\frac{\partial Q_{\text{Theorie}}}{\partial R} \cdot \Delta R)^2 + (\frac{\partial Q_{\text{Theorie}}}{\partial L} \cdot \Delta L)^2 + (\frac{\partial Q_{\text{Theorie}}}{\partial C} \cdot \Delta C)^2} \nonumber\\
+    \Delta Q_{\text{Theorie}} = \sqrt{(-\frac{1}{R^2} \cdot \sqrt{\frac{L}{C}} \cdot \Delta R)^2 + (\frac{1}{2 R} \cdot \frac{1}{\sqrt{L C}} \cdot \Delta L)^2 + (-\frac{1}{2 R} \cdot \sqrt{\frac{L}{C^3}} \cdot \Delta C)^2}\nonumber
     \end{gather}
     Durch Einsetzen der Werte ergibt sich eine Ungenauigkeit von:
     \begin{equation}
@@ -192,7 +186,7 @@ mit einer Ungenauigkeit von:
 &\left(-\frac{1}{509{,}5^2\,\unit{\ohm^2}} \cdot \sqrt{\frac{10{,}11 \cdot 10^{-3}\,\unit{H}}{2{,}089 \cdot 10^{-9}\,\unit{F}}} \cdot 0{,}5\,\unit{\ohm}\right)^2 \\[6pt]
 &+ \left(\frac{1}{2 \cdot 509{,}5\,\unit{\ohm}} \cdot \frac{1}{\sqrt{10{,}11 \cdot 10^{-3}\,\unit{H} \cdot 2{,}089 \cdot 10^{-9}\,\unit{F}}} \cdot 0{,}03 \cdot 10^{-3}\,\unit{H}\right)^2 \\[6pt]
 &+ \left(-\frac{1}{2 \cdot 509{,}5\,\unit{\ohm}} \cdot \sqrt{\frac{10{,}11 \cdot 10^{-3}\,\unit{H}}{(2{,}089 \cdot 10^{-9}\,\unit{F})^3}} \cdot 0{,}006 \cdot 10^{-9}\,\unit{F}\right)^2
-\end{aligned}} \approx 0{,}01
+\end{aligned}} \approx 0{,}01\nonumber
 \end{equation}   
     
 Damit ergibt sich eine Güte des Schwingkreises von:

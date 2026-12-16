@@ -1,4 +1,4 @@
-Ein Lock-In-Verstärker dient dem filtern eines bestimmten Signals aus einer Menge aus Signale bzw. dem rausfiltern vom sogenantem Rauschen.
+Ein Lock-In-Verstärker dient dem Filtern eines bestimmten Signals aus einer Menge von Signalen bzw. dem Rausfiltern vom sogenannten Rauschen.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{v303/Lock-In-Verstaerker_Aufbau}
@@ -6,20 +6,20 @@ Ein Lock-In-Verstärker dient dem filtern eines bestimmten Signals aus einer Men
     \label{Lock-in-aufbau}
 \end{figure}
 \noindent
-Dazu wird ein Signal $U_{sig}$ durch einen Bandpassfilter geleitet, wo besonderds hohe($\omega \gg \omega_0$)
- und tiefe($\omega \ll \omega_0$) Signale rausgefiltert werden.
+Dazu wird ein Signal $U_{sig}$ durch einen Bandpassfilter geleitet, wo besonders hohe ($\omega \gg \omega_0$)
+ und tiefe ($\omega \ll \omega_0$) Frequenzen rausgefiltert werden.
  \newline
 \noindent
-Danach wird das Signal $U_{sig}$ mit dem Referenzsiganal($U_{ref}$), welches durch ein Phasenschieber
-auf eine geigenete Phase($\Delta \phi = 0$)gebracht wird, vermischt bzw. multipliziert. 
+Danach wird das Signal $U_{sig}$ mit dem Referenzsignal ($U_{ref}$), welches durch ein Phasenschieber
+auf eine geeignete Phase ($\Delta \phi = 0$) gebracht wird, vermischt bzw. multipliziert. 
 \noindent
-Das daraus entstandene Signal $U_{misch}$ wird durch einen Tiefpass ($\tau = RC \gg 1/\omega_0$) integriet.
-Dabei wird allen Signale, die von $U_{ref}$ abweichen, im mittel rausgefiltert, und nur das gesuchte Signal 
-wird ausgegeben. Diese ist propational zur Spannung des Eingangsignals und zum Phasenunterschied von $U_{sig}$ und $U_{ref}$
+Das daraus entstandene Signal $U_{misch}$ wird durch einen Tiefpass ($\tau = RC \gg 1/\omega_0$) integriert.
+Dabei werden allen Signale, die von $U_{ref}$ abweichen, im Mittel herausgefiltert, und nur das gesuchte Signal 
+wird ausgegeben. Dieses ist proportional zur Spannung des Eingangssignals und zum Phasenunterschied von $U_{sig}$ und $U_{ref}$
 \begin{equation}
     U_{out} \propto U_{sig} \cdot cos(\Delta \phi)
 \end{equation}
-Entsprechend versucht man durch den Phasenregler den Phasenunterschid $\Delta \phi$ möglichst klein zu halten.
+Entsprechend versucht man durch den Phasenschieber den Phasenunterschied $\Delta \phi$ möglichst klein zu halten.
 \newline
 \noindent
 Der Tiefpass bestimmt hierbei auch die Bandbreite des Lock-In-Verstärkers:
@@ -29,4 +29,8 @@ Der Tiefpass bestimmt hierbei auch die Bandbreite des Lock-In-Verstärkers:
 Daraus kann sich dann entsprechend ebenfalls eine höhere Güte erreichen:
 \begin{equation}
     Q = \frac{f_{ref}}{\Delta f}
+\end{equation}
+Für ein Sinussignal, welches mit einer Rechteckspannung gemischt wird gilt\cite{v303}:
+\begin{equation}
+    U_{out} = \frac{2}{\pi} \cdot U_0
 \end{equation}
